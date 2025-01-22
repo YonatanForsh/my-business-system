@@ -1,0 +1,37 @@
+import mongoose, { ObjectId, Schema } from "mongoose";
+
+export interface IProduct extends Document{
+    name: string,
+    count: number,
+    price: number,
+    provider: ObjectId,
+    note: string
+}
+
+const productSchema = new Schema<IProduct>({
+    name: {
+        type: String,
+        required: true,
+        unique: true
+    },
+    count: {
+        type: Number,
+        required: true,
+        default: 0
+    },
+    price: {
+        type: Number,
+        required: true,
+        default: 0
+    },
+    provider: {
+        required: false,
+        type: Schema.Types.ObjectId,
+    },
+    note: {
+        type: String,
+        required: false
+    }
+})
+
+export default mongoose.model<IProduct>('product', productSchema)
