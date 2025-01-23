@@ -51,32 +51,32 @@ const userSchema = new Schema<IUser>({
     },
     tasks: {
         type: [String],
-        required: false
+        default: []
     },
     products: {
         type: [Schema.Types.ObjectId],
         ref: 'product',
-        required: false
+        default: []
     },
     customers: {
         type: [Schema.Types.ObjectId],
         ref: 'customer',
-        required: false
+        default: []
     },
     providers: {
         type: [Schema.Types.ObjectId],
         ref: 'provider',
-        required: false
+        default: []
     },
     customersDocuments: {
         type: [Schema.Types.ObjectId],
         ref: 'customerDocument',
-        required: false
+        default: []
     },
     providersDocuments: {
         type: [Schema.Types.ObjectId],
         ref: 'productDocument',
-        required: false
+        default: []
     },
 })
 
