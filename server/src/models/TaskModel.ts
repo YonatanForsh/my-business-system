@@ -22,4 +22,4 @@ const taskSchema = new Schema<IUser>({
     }
 });
 
-export default model<IUser>('task', taskSchema);
+export default model<IUser>('task', taskSchema)
