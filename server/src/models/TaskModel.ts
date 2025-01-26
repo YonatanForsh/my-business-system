@@ -1,12 +1,12 @@
 import { model, ObjectId, Schema } from "mongoose";
 
-export interface IUser extends Document{
+export interface ITask extends Document{
     user: ObjectId
     description: string
     isCompleted: boolean
 };
 
-const taskSchema = new Schema<IUser>({
+const taskSchema = new Schema<ITask>({
     user: {
         type: Schema.Types.ObjectId,
         ref: 'user',
@@ -22,4 +22,4 @@ const taskSchema = new Schema<IUser>({
     }
 });
 
-export default model<IUser>('task', taskSchema)
+export default model<ITask>('task', taskSchema)
