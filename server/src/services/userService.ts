@@ -63,9 +63,9 @@ const generateToken = (payload: any) => {
   return jwt.sign(payload, process.env.JWT_SECRETKEY!, { expiresIn: "1h" });
 };
 
-const getUserTasks = async (id: string) => {
+const getUserTasks = async (userId: string) => {
   try {
-    const user = await UserModel.findById(id);
+    const user = await UserModel.findById(userId);
     return user?.tasks;
   } catch (error) {
     throw Error("אירעה שגיאה בעת טעינת המשימות");

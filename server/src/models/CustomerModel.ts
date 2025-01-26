@@ -1,20 +1,26 @@
 import mongoose, { ObjectId, Schema } from "mongoose"
 
 export interface ICustomer extends Document{
+    user: ObjectId
     name: string
     phone: string
     email: string
     note: string
-    transaction: {
+    transactions: {
         date: Date
         debt: number
         credit: number
         balance: number
         fromDocument: ObjectId
-    } [] | null
+    } []
 }
 
 const customerSchema = new Schema<ICustomer>({
+    user: {
+        type: Schema.Types.ObjectId,
+        ref: 'user',
+        required: true
+    },
     name: {
         type: String,
         required: true,
@@ -38,7 +44,7 @@ const customerSchema = new Schema<ICustomer>({
         type: String,
         required: false
     },
-    transaction: {
+    transactions: {
         type: [{
             date: Date,
             debt: Number,

@@ -1,20 +1,26 @@
 import mongoose, { ObjectId, Schema } from "mongoose"
 
 export interface IProvider extends Document{
+    user: ObjectId
     name: string
     phone: string
     email: string
     note: string
-    transaction: {
+    transactions: {
         date: Date
         debt: number
         credit: number
         balance: number
         fromDocument: ObjectId
-    } [] | null
+    } []
 }
 
 const providerSchema = new Schema<IProvider>({
+    user: {
+        type: Schema.Types.ObjectId,
+        ref: 'user',
+        required: true
+    },
     name: {
         type: String,
         required: true,
@@ -38,7 +44,7 @@ const providerSchema = new Schema<IProvider>({
         type: String,
         required: false
     },
-    transaction: {
+    transactions: {
         type: [{
             date: Date,
             debt: Number,

@@ -1,6 +1,7 @@
 import mongoose, { ObjectId, Schema } from "mongoose";
 
 export interface IProduct extends Document{
+    user: ObjectId
     name: string,
     count: number,
     price: number,
@@ -9,6 +10,11 @@ export interface IProduct extends Document{
 }
 
 const productSchema = new Schema<IProduct>({
+    user: {
+        type: Schema.Types.ObjectId,
+        ref: 'user',
+        required: true
+    },
     name: {
         type: String,
         required: true,

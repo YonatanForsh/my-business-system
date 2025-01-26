@@ -1,6 +1,7 @@
 import mongoose, { ObjectId, Schema } from "mongoose"
 
 export interface ICustomerDocument extends Document {
+    user: ObjectId
     type: string
     number: number
     customer: ObjectId
@@ -16,6 +17,11 @@ export interface ICustomerDocument extends Document {
 }
 
 const customerDocumentSchema = new Schema<ICustomerDocument>({
+    user: {
+        type: Schema.Types.ObjectId,
+        ref: 'user',
+        required: true
+    },
     type: {
         type: String,
         required: true

@@ -1,6 +1,7 @@
 import mongoose, { ObjectId, Schema } from "mongoose"
 
 export interface IProviderDocument extends Document {
+    user: ObjectId
     type: string
     number: number
     provider: ObjectId
@@ -16,6 +17,11 @@ export interface IProviderDocument extends Document {
 }
 
 const providerDocumentSchema = new Schema<IProviderDocument>({
+    user: {
+        type: Schema.Types.ObjectId,
+        ref: 'user',
+        required: true
+    },
     type: {
         type: String,
         required: true
