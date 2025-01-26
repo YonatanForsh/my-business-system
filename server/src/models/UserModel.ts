@@ -7,12 +7,6 @@ export interface IUser extends Document{
     email: string
     logo: string | null
     isAdmin: boolean
-    tasks: string []
-    products: ObjectId []
-    customers: ObjectId []
-    providers: ObjectId []
-    customersDocuments: ObjectId []
-    providersDocuments: ObjectId []
 }
 
 const userSchema = new Schema<IUser>({
@@ -48,36 +42,7 @@ const userSchema = new Schema<IUser>({
     isAdmin: {
         type: Boolean,
         required: true
-    },
-    tasks: {
-        type: [String],
-        default: []
-    },
-    products: {
-        type: [Schema.Types.ObjectId],
-        ref: 'product',
-        default: []
-    },
-    customers: {
-        type: [Schema.Types.ObjectId],
-        ref: 'customer',
-        default: []
-    },
-    providers: {
-        type: [Schema.Types.ObjectId],
-        ref: 'provider',
-        default: []
-    },
-    customersDocuments: {
-        type: [Schema.Types.ObjectId],
-        ref: 'customerDocument',
-        default: []
-    },
-    providersDocuments: {
-        type: [Schema.Types.ObjectId],
-        ref: 'productDocument',
-        default: []
-    },
+    }
 })
 
 export default mongoose.model<IUser>('user',userSchema)
