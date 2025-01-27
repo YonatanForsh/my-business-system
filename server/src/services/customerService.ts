@@ -20,9 +20,9 @@ const addCustomer = async (customer: customerDTO) => {
     }
 };
 
-const updateCustomerDetails = async (customer: customerDTO) => {
+const updateCustomerDetails = async (customerId: string, customer: customerDTO) => {
     try {
-        const customerFromDB = await CustomerModel.findByIdAndUpdate(customer.user, customer);
+        const customerFromDB = await CustomerModel.findByIdAndUpdate(customerId, customer);
         return customerFromDB;
     } catch (error) {
         throw Error("אירעה שגיאה בעת עדכון פרטי לקוח");

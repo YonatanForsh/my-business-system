@@ -6,4 +6,4 @@ export interface customerDTO {
     phone: string
     email: string
     note: string
-}
+};
