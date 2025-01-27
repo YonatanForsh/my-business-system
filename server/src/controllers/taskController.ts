@@ -12,7 +12,7 @@ export const getUserTasks = async (req: Request, res: Response) => {
 
 export const createTask = async (req: Request, res: Response) => {
     try {
-        const newTask = await taskService.createTask(req.body);
+        const newTask = await taskService.addTask(req.body);
         res.status(200).json(newTask);
     } catch (error) {
         res.status(500).json((error as Error).message);

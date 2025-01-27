@@ -10,7 +10,7 @@ const getUserTasks = async (userId: string) => {
   }
 };
 
-const createTask = async (task: taskDTO) => {
+const addTask = async (task: taskDTO) => {
   try {
     const newTask = new TaskModel(task);
     return await newTask.save();
@@ -39,7 +39,7 @@ const deleteTask = async (taskId: string) => {
 
 export default {
   getUserTasks,
-  createTask,
+  addTask,
   updateTask,
   deleteTask,
 };
