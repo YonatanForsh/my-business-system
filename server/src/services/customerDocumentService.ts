@@ -10,7 +10,7 @@ const getAllUserCustomerDocuments = async (userId: string) => {
   }
 };
 
-const GetUserCustomerDocumentsByType = async (
+const getUserCustomerDocumentsByType = async (
   userId: string,
   documentType: string
 ) => {
@@ -66,7 +66,7 @@ const deleteCustomerDocument = async (documentId: string) => {
 
 export default {
   getAllUserCustomerDocuments,
-  GetUserCustomerDocumentsByType,
+  getUserCustomerDocumentsByType,
   addCustomerDocument,
   updateCustomerDocument,
   deleteCustomerDocument,

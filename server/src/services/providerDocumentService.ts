@@ -10,7 +10,7 @@ const getAllUserProviderDocuments = async (userId: string) => {
     }
 };
 
-const GetUserProviderDocumentsByType = async (userId: string, documentType: string) => {
+const getUserProviderDocumentsByType = async (userId: string, documentType: string) => {
     try {
         const documentsByTypes = await ProviderDocumentModel.find({ user: userId, type: documentType });
         return documentsByTypes;
@@ -50,7 +50,7 @@ const deleteProviderDocument = async (documentId: string) => {
 
 export default {
     getAllUserProviderDocuments,
-    GetUserProviderDocumentsByType,
+    getUserProviderDocumentsByType,
     addProviderDocument,
     updateProviderDocument,
     deleteProviderDocument
