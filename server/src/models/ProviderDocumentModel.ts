@@ -12,6 +12,7 @@ export interface IProviderDocument extends Document {
     productList: {
         product: ObjectId
         count: number
+        isReady: boolean | number
     } []
     note: string
 }
@@ -59,7 +60,11 @@ const providerDocumentSchema = new Schema<IProviderDocument>({
             },
             count: {
                 type: Number
-            } 
+            },
+            isReady: {
+                type: Boolean || Number,
+                default: false
+            }
         }],
         required: false
     },

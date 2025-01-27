@@ -1,6 +1,15 @@
 import { taskDTO } from "../dto/taskDTO";
 import TaskModel from "../models/TaskModel";
 
+const getUserTasks = async (userId: string) => {
+  try {
+    const allTask = await TaskModel.find({ user: userId });
+    return allTask;
+  } catch (error) {
+    throw Error("אירעה שגיאה בעת טעינת המשימות");
+  }
+};
+
 const createTask = async (task: taskDTO) => {
   try {
     const newTask = new TaskModel(task);
@@ -19,15 +28,6 @@ const updateTask = async (taskId: string, task: taskDTO) => {
   }
 };
 
-const getUserTasks = async (userId: string) => {
-  try {
-    const allTask = await TaskModel.find({ user: userId });
-    return allTask;
-  } catch (error) {
-    throw Error("אירעה שגיאה בעת טעינת המשימות");
-  }
-};
-
 const deleteTask = async (taskId: string) => {
   try {
     const task = await TaskModel.findByIdAndDelete(taskId);
@@ -38,8 +38,8 @@ const deleteTask = async (taskId: string) => {
 };
 
 export default {
+  getUserTasks,
   createTask,
   updateTask,
-  getUserTasks,
   deleteTask,
 };
