@@ -4,7 +4,7 @@ import ProviderModel from "../models/ProviderModel";
 
 const getUserProviders = async (userId: string) => {
     try {
-        const providers = await ProviderModel.find({ userId });
+        const providers = await ProviderModel.find({ user: userId });
         return providers;
     } catch (error) {
         throw new Error("אירעה שגיאה בעת טעינת ספקים");
