@@ -21,7 +21,7 @@ const addTask = async (task: taskDTO) => {
 
 const updateTask = async (taskId: string, task: taskDTO) => {
   try {
-    const updatedTask = await TaskModel.findByIdAndUpdate(taskId, task);
+    const updatedTask = await TaskModel.findByIdAndUpdate(taskId, task, { new: true });
     return updatedTask;
   } catch (error) {
     throw Error("אירעה שגיאה בעת עדכון המשימה");
@@ -41,5 +41,5 @@ export default {
   getUserTasks,
   addTask,
   updateTask,
-  deleteTask,
+  deleteTask
 };

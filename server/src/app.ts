@@ -1,12 +1,15 @@
 import express from 'express';
 import 'dotenv/config';
-import userRouter from './routers/userRouter';
 import { connectToMongo } from './data/connectToMongo';
+import userRouter from './routers/userRouter';
+import taskRouter from './routers/taskRouter';
 
 const app = express();
 const PORT = process.env.PORT || 3000
 connectToMongo();
+
 app.use(express.json());
 app.use("/api/user", userRouter);
+app.use("/api/task", taskRouter);
 
 app.listen(PORT, () => console.log(`Server is runing on port: ${PORT} 🚀`));
