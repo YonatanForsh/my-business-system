@@ -2,6 +2,7 @@ export interface userDTO {
   name: string
   phone: string
   email: string
-  logo: string
+  logo?: string
   password: string
+  isAdmin: boolean
 }

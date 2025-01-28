@@ -6,14 +6,14 @@ import jwt from "jsonwebtoken";
 
 const createUser = async (user: userDTO) => {
   try {
-    if (!user.name || !user.password || !user.phone || !user.email) {
+    if (!user.name || !user.password || !user.phone || !user.email || !user.isAdmin) {
       throw Error("יש למלא את כל השדות");
     }
     user.password = await hash(user.password, 10);
     const newUser = new UserModel(user);
     return await newUser.save();
   } catch (error) {
-    console.log(error, "אירעה שגיאה בעת יצירת המשתמש");
+    throw Error("אירעה שגיאה בעת יצירת המשתמש");
   }
 };
 
@@ -33,8 +33,7 @@ const userLogin = async (user: loginDTO) => {
     const { password, ...userWithoutPassword } = userFromDB.toObject();
     return { token, ...userWithoutPassword };
   } catch (error) {
-    console.log(error || "אירעה שגיאה בכניסה למערכת. נסה שנית");
-    throw error;
+    throw Error("אירעה שגיאה בכניסה למערכת. נסה שנית");
   }
 };
 
