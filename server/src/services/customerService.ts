@@ -7,7 +7,7 @@ const getUserCustomers = async (userId: string) => {
         const userCustomers = await CustomerModel.find({ user: userId });
         return userCustomers;
     } catch (error) {
-        throw Error("אירעה שגיאה בעת טעינת הלקוחות");
+        throw new Error(`אירעה שגיאה בעת טעינת הלקוחות: ${error.message}`);
     }
 };
 
@@ -16,7 +16,7 @@ const addCustomer = async (customer: customerDTO) => {
         const newCustomer = new CustomerModel(customer);
         return await newCustomer.save();
     } catch (error) {
-        throw Error("אירעה שגיאה בעת הוספת לקוח");
+        throw new Error(`אירעה שגיאה בעת הוספת לקוח: ${error.message}`);
     }
 };
 
@@ -25,7 +25,7 @@ const updateCustomerDetails = async (customerId: string, customer: customerDTO) 
         const customerFromDB = await CustomerModel.findByIdAndUpdate(customerId, customer);
         return customerFromDB;
     } catch (error) {
-        throw Error("אירעה שגיאה בעת עדכון פרטי לקוח");
+        throw new Error(`אירעה שגיאה בעת עדכון פרטי לקוח: ${error.message}`);
     }
 };
 
@@ -33,14 +33,14 @@ const addCustomerTransaction = async (customerId: string, transaction: customerT
     try {
         const customer = await CustomerModel.findById(customerId);
         if (!customer) {
-            throw Error("לקוח לא נמצא");
+            throw new Error("לקוח לא נמצא");
         }
         const currentBalance = customer.transactions[-1].balance + transaction.credit - transaction.debt;
         transaction.balance = currentBalance;
         customer.transactions.push(transaction);
         return await customer.save();
     } catch (error) {
-        throw Error("אירעה שגיאה בעת הוספת תנועה ללקוח");
+        throw new Error(`אירעה שגיאה בעת הוספת תנועה ללקוח: ${error.message}`);
     }
 };
 
@@ -49,7 +49,7 @@ const deleteCustomer = async (customerId: string) => {
         const customer = await CustomerModel.findByIdAndDelete(customerId);
         return "לקוח נמחק לצמיתות"
     } catch (error) {
-        throw Error("אירעה שגיאה בעת מחיקת לקוח")
+        throw new Error(`אירעה שגיאה בעת מחיקת לקוח: ${error.message}`);
     }
 };
 

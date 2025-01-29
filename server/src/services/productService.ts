@@ -19,7 +19,7 @@ const addProduct = async (product: ProductDTO) => {
     }
 };
 
-const updateProduct = async (productId: string, product: ProductDTO) => {
+const updateProductDetails = async (productId: string, product: ProductDTO) => {
     try {
         const updatedProduct = await ProductModel.findByIdAndUpdate(productId, product, { new: true });
         return updatedProduct;
@@ -40,7 +40,7 @@ const deleteProduct = async (productId: string) => {
 export default {
     getUserProducts,
     addProduct,
-    updateProduct,
+    updateProductDetails,
     deleteProduct
 };
 

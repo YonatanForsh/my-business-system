@@ -6,7 +6,7 @@ const getAllUserCustomerDocuments = async (userId: string) => {
     const allDocuments = await CustomerDocumentModel.find({ user: userId });
     return allDocuments;
   } catch (error) {
-    throw Error("אירעה שגיאה בעת טעינת המסמכים");
+    throw new Error(`אירעה שגיאה בעת טעינת המסמכים: ${error.message}`);
   }
 };
 
@@ -21,7 +21,7 @@ const getUserCustomerDocumentsByType = async (
     });
     return documentsByTypes;
   } catch (error) {
-    throw Error("אירעה שגיאה בעת טעינת המסמכים");
+    throw new Error(`אירעה שגיאה בעת טעינת המסמכים: ${error.message}`);
   }
 };
 
@@ -36,7 +36,7 @@ const addCustomerDocument = async (document: documentDTO) => {
     const newDocument = new CustomerDocumentModel(document);
     return await newDocument.save();
   } catch (error) {
-    throw Error("אירעה שגיאה בעת יצירת המסמך");
+    throw new Error(`אירעה שגיאה בעת יצירת המסמך: ${error.message}`);
   }
 };
 
@@ -51,7 +51,7 @@ const updateCustomerDocument = async (
     );
     return updatedDocument;
   } catch (error) {
-    throw Error("אירעה שגיאה בעת עדכון המסמך");
+    throw new Error(`אירעה שגיאה בעת עדכון המסמך: ${error.message}`);
   }
 };
 
@@ -60,7 +60,7 @@ const deleteCustomerDocument = async (documentId: string) => {
     const document = await CustomerDocumentModel.findByIdAndDelete(documentId);
     return document;
   } catch (error) {
-    throw Error("אירעה שגיאה בעת מחיקת המסמך");
+    throw new Error(`אירעה שגיאה בעת מחיקת המסמך: ${error.message}`);
   }
 };
 

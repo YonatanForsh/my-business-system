@@ -19,9 +19,9 @@ export const addProduct = async (req: Request, res: Response) => {
     }
 };
 
-export const updateProduct = async (req: Request, res: Response) => {
+export const updateProductDetails = async (req: Request, res: Response) => {
     try {
-        const updatedProduct = await productService.updateProduct(req.params.productId, req.body);
+        const updatedProduct = await productService.updateProductDetails(req.params.productId, req.body);
         res.status(200).json(updatedProduct);
     } catch (error) {
         res.status(500).json((error as Error).message);

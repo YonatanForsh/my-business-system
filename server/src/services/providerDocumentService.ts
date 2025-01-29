@@ -6,7 +6,7 @@ const getAllUserProviderDocuments = async (userId: string) => {
         const allDocuments = await ProviderDocumentModel.find({ user: userId });
         return allDocuments;
     } catch (error) {
-        throw Error("אירעה שגיאה בעת טעינת המסמכים");
+        throw new Error(`אירעה שגיאה בעת טעינת המסמכים: ${error.message}`);
     }
 };
 
@@ -15,7 +15,7 @@ const getUserProviderDocumentsByType = async (userId: string, documentType: stri
         const documentsByTypes = await ProviderDocumentModel.find({ user: userId, type: documentType });
         return documentsByTypes;
     } catch (error) {
-        throw Error("אירעה שגיאה בעת טעינת המסמכים");
+        throw new Error(`אירעה שגיאה בעת טעינת המסמכים: ${error.message}`);
     }
 };
 
@@ -26,7 +26,7 @@ const addProviderDocument = async (document: documentDTO) => {
         const newDocument = new ProviderDocumentModel(document);
         return await newDocument.save();
     } catch (error) {
-        throw Error("אירעה שגיאה בעת יצירת המסמך");
+        throw new Error(`אירעה שגיאה בעת יצירת המסמך: ${error.message}`);
     }
 };
 
@@ -35,7 +35,7 @@ const updateProviderDocument = async (documentId: string, document: documentDTO)
         const updatedDocument = await ProviderDocumentModel.findByIdAndUpdate(documentId, document);
         return updatedDocument;
     } catch (error) {
-        throw Error("אירעה שגיאה בעת עדכון המסמך");
+        throw new Error(`אירעה שגיאה בעת עדכון המסמך: ${error.message}`);
     }
 };
 
@@ -44,7 +44,7 @@ const deleteProviderDocument = async (documentId: string) => {
         const deletedDocument = await ProviderDocumentModel.findByIdAndDelete(documentId);
         return deletedDocument;
     } catch (error) {
-        throw Error("אירעה שגיאה בעת מחיקת המסמך");
+        throw new Error(`אירעה שגיאה בעת מחיקת המסמך: ${error.message}`);
     }
 };
 

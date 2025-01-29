@@ -13,7 +13,7 @@ const createUser = async (user: userDTO) => {
     const newUser = new UserModel(user);
     return await newUser.save();
   } catch (error) {
-    throw Error("אירעה שגיאה בעת יצירת המשתמש");
+    throw new Error(`אירעה שגיאה בעת יצירת המשתמש: ${error.message}`);
   }
 };
 
@@ -33,7 +33,7 @@ const userLogin = async (user: loginDTO) => {
     const { password, ...userWithoutPassword } = userFromDB.toObject();
     return { token, ...userWithoutPassword };
   } catch (error) {
-    throw Error("אירעה שגיאה בכניסה למערכת. נסה שנית");
+    throw new Error(`אירעה שגיאה בעת הכניסה למערכת: ${error.message}`);
   }
 };
 
@@ -64,5 +64,5 @@ const generateToken = (payload: any) => {
 
 export default {
   createUser,
-  userLogin,
+  userLogin
 };

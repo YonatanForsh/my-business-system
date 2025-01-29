@@ -6,7 +6,7 @@ const getUserTasks = async (userId: string) => {
     const allTask = await TaskModel.find({ user: userId });
     return allTask;
   } catch (error) {
-    throw Error("אירעה שגיאה בעת טעינת המשימות");
+    throw new Error(`אירעה שגיאה בעת טעינת המטלות: ${error.message}`);
   }
 };
 
@@ -15,7 +15,7 @@ const addTask = async (task: taskDTO) => {
     const newTask = new TaskModel(task);
     return await newTask.save();
   } catch (error) {
-    throw Error("אירעה שגיאה בעת יצירת המשימה");
+    throw new Error(`אירעה שגיאה בעת יצירת המטלה: ${error.message}`);
   }
 };
 
@@ -24,7 +24,7 @@ const updateTask = async (taskId: string, task: taskDTO) => {
     const updatedTask = await TaskModel.findByIdAndUpdate(taskId, task, { new: true });
     return updatedTask;
   } catch (error) {
-    throw Error("אירעה שגיאה בעת עדכון המשימה");
+    throw new Error(`אירעה שגיאה בעת עדכון המטלה: ${error.message}`);
   }
 };
 
@@ -33,7 +33,7 @@ const deleteTask = async (taskId: string) => {
     const task = await TaskModel.findByIdAndDelete(taskId);
     return task;
   } catch (error) {
-    throw Error("אירעה שגיאה בעת מחיקת המשימה");
+    throw new Error(`אירעה שגיאה בעת מחיקת המטלה: ${error.message}`);
   }
 };
 
