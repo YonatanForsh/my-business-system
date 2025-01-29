@@ -55,7 +55,7 @@ const customerSchema = new Schema<ICustomer>({
                 ref: 'customerDocument',
             }
         }],
-        default: null
+        default: []
     }
 })
 

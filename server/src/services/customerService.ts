@@ -22,7 +22,7 @@ const addCustomer = async (customer: customerDTO) => {
 
 const updateCustomerDetails = async (customerId: string, customer: customerDTO) => {
     try {
-        const customerFromDB = await CustomerModel.findByIdAndUpdate(customerId, customer);
+        const customerFromDB = await CustomerModel.findByIdAndUpdate(customerId, customer, { new: true });
         return customerFromDB;
     } catch (error) {
         throw new Error(`אירעה שגיאה בעת עדכון פרטי לקוח: ${error.message}`);
@@ -35,8 +35,12 @@ const addCustomerTransaction = async (customerId: string, transaction: customerT
         if (!customer) {
             throw new Error("לקוח לא נמצא");
         }
-        const currentBalance = customer.transactions[-1].balance + transaction.credit - transaction.debt;
-        transaction.balance = currentBalance;
+        if (customer.transactions.length === 0) {
+            transaction.balance = transaction.credit - transaction.debt;
+        } else {
+            const currentBalance = customer.transactions.at(-1).balance + transaction.credit - transaction.debt;
+            transaction.balance = currentBalance;
+        }
         customer.transactions.push(transaction);
         return await customer.save();
     } catch (error) {
