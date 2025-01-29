@@ -55,7 +55,7 @@ const providerSchema = new Schema<IProvider>({
                 ref: 'providerDocument'
             }
         }],
-        default: null
+        default: []
     }
 })
 

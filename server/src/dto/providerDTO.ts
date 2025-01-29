@@ -5,5 +5,5 @@ export interface providerDTO {
     name: string
     phone: string
     email: string
-    note: string
+    note?: string
 };
