@@ -6,7 +6,7 @@ const getUserProducts = async (userId: string) => {
         const allProducts = await ProductModel.find({ user: userId });
         return allProducts;
     } catch (error) {
-        throw new Error("אירעה שגיאה בעת טעינת המוצרים");
+        throw new Error(`אירעה שגיאה בעת טעינת המוצרים: ${error.message}`);
     }
 };
 
@@ -15,16 +15,16 @@ const addProduct = async (product: ProductDTO) => {
         const newProduct = new ProductModel(product);
         return await newProduct.save();
     } catch (error) {
-        throw new Error("אירעה שגיאה בעת הוספת המוצר");
+        throw new Error(`אירעה שגיאה בעת הוספת המוצר: ${error.message}`);
     }
 };
 
-const updateProductDetails = async (productId: string, product: ProductDTO) => {
+const updateProduct = async (productId: string, product: ProductDTO) => {
     try {
-        const updatedProduct = await ProductModel.findByIdAndUpdate(productId, product);
+        const updatedProduct = await ProductModel.findByIdAndUpdate(productId, product, { new: true });
         return updatedProduct;
     } catch (error) {
-        throw new Error("אירעה שגיאה בעת עדכון המוצר");
+        throw new Error(`אירעה שגיאה בעת עדכון המוצר: ${error.message}`);
     }
 };
 
@@ -33,14 +33,14 @@ const deleteProduct = async (productId: string) => {
         const product = await ProductModel.findByIdAndDelete(productId);
         return "המוצר נמחק לצמיתות";
     } catch (error) {
-        throw new Error("אירעה שגיאה בעת מחיקת המוצר");
+        throw new Error(`אירעה שגיאה בעת מחיקת המוצר: ${error.message}`);
     }
 };
 
 export default {
     getUserProducts,
     addProduct,
-    updateProductDetails,
+    updateProduct,
     deleteProduct
 };
 

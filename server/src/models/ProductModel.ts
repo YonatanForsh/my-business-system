@@ -31,8 +31,9 @@ const productSchema = new Schema<IProduct>({
         default: 0
     },
     provider: {
-        required: false,
         type: Schema.Types.ObjectId,
+        ref: 'provider',
+        default: null,
     },
     note: {
         type: String,

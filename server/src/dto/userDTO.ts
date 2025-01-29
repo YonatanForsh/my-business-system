@@ -5,4 +5,4 @@ export interface userDTO {
   logo?: string
   password: string
   isAdmin: boolean
-}
+};

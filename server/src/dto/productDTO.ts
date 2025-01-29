@@ -5,6 +5,6 @@ export interface ProductDTO {
     name: string
     count: number
     price: number
-    provuder: ObjectId
-    note: string
+    provider?: ObjectId
+    note?: string
 };
