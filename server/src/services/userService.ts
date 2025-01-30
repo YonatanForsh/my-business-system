@@ -17,6 +17,19 @@ const createUser = async (user: userDTO) => {
   }
 };
 
+const updateUserDetails = async (userId: string, user: userDTO) => {
+  try {
+    if (!user.name || !user.password || !user.phone || !user.email || !user.isAdmin) {
+      throw Error("יש למלא את כל השדות");
+    }
+    user.password = await hash(user.password, 10);
+    const updatedUser = UserModel.findByIdAndUpdate(userId, user, { new: true })
+    return updatedUser
+  } catch (error) {
+    throw new Error(`אירעה שגיאה בעת עדכון פרטי המשתמש: ${error.message}`)
+  }
+};
+
 const userLogin = async (user: loginDTO) => {
   try {
     validateUser(user);
@@ -64,5 +77,6 @@ const generateToken = (payload: any) => {
 
 export default {
   createUser,
+  updateUserDetails,
   userLogin
 };
