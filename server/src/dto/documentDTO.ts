@@ -14,5 +14,5 @@ export interface documentDTO {
         count: number
         isReady: boolean | number
     } []
-    note: string
+    note?: string
 };
