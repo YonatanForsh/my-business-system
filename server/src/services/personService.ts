@@ -1,9 +1,11 @@
 import PersonModel from "../models/PersonModel";
 import { TransactionDTO } from "../dto/transactionDTO";
 import { personDTO } from "../dto/personDTO";
+import userService from "./userService";
 
 const getUserPeopleByRole = async (userId: string, role: string) => {
   try {
+    const user = await userService.userInDB(userId);
     const userpersons = await PersonModel.find({ user: userId, role: role });
     return userpersons;
   } catch (error) {

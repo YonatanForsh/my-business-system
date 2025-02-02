@@ -1,4 +1,4 @@
-export enum DocumentStatus {
+export enum documentStatus {
     temporarySaved = "שמור זמנית",
     produced = "הופק"
 };

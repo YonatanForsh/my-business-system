@@ -3,7 +3,7 @@ import { addTask, deleteTask, getUserTasks, updateTask } from "../controllers/ta
 
 const taskRouter = Router();
 
-taskRouter.get("/user/:userId", getUserTasks);
+taskRouter.get("/:userId", getUserTasks);
 taskRouter.post("/", addTask);
 taskRouter.put("/:taskId", updateTask);
 taskRouter.delete("/:taskId", deleteTask);

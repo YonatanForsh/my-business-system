@@ -1,4 +1,4 @@
-import { model, ObjectId, Schema } from "mongoose";
+import mongoose, { ObjectId, Schema } from "mongoose";
 
 export interface ITask extends Document{
     user: ObjectId
@@ -22,4 +22,4 @@ const taskSchema = new Schema<ITask>({
     }
 });
 
-export default model<ITask>('task', taskSchema)
+export default mongoose.model<ITask>('task', taskSchema)

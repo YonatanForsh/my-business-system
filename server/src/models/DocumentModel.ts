@@ -1,4 +1,4 @@
-import { model, ObjectId, Schema } from "mongoose"
+import mongoose, { ObjectId, Schema } from "mongoose"
 
 export interface IDocument extends Document {
     user: ObjectId
@@ -72,4 +72,4 @@ const documentSchema = new Schema<IDocument>({
     }
 });
 
-export const DocumentModel = model<IDocument>('document', documentSchema);
+export default mongoose.model<IDocument>('document', documentSchema);

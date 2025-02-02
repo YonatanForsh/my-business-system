@@ -1,8 +1,10 @@
 import { taskDTO } from "../dto/taskDTO";
 import TaskModel from "../models/TaskModel";
+import userService from "./userService";
 
 const getUserTasks = async (userId: string) => {
   try {
+    const user = await userService.userInDB(userId);
     const allTask = await TaskModel.find({ user: userId });
     return allTask;
   } catch (error) {

@@ -7,14 +7,16 @@ export interface IPerson extends Document{
     phone: string
     email: string
     note: string
-    transactions: {
-        date: Date
-        debt: number
-        credit: number
-        balance: number
-        fromDocument: ObjectId
-    } []
-}
+    transactions: ITransaction []
+};
+
+export interface ITransaction {
+    date: Date
+    debt: number
+    credit: number
+    balance: number
+    fromDocument: ObjectId
+};
 
 const personSchema = new Schema<IPerson>({
     user: {

@@ -1,8 +1,10 @@
 import { documentDTO } from "../dto/documentDTO";
-import { DocumentModel } from "../models/DocumentModel";
+import DocumentModel from "../models/DocumentModel";
+import userService from "./userService";
 
 const getUserDocuments = async (userId: string) => {
   try {
+    const user = await userService.userInDB(userId);   
     const allDocuments = await DocumentModel.find({ user: userId });
     return allDocuments;
   } catch (error) {

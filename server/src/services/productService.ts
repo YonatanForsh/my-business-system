@@ -1,8 +1,10 @@
 import { ProductDTO } from "../dto/productDTO";
 import ProductModel from "../models/ProductModel";
+import userService from "./userService";
 
 const getUserProducts = async (userId: string) => {
     try {
+        const user = await userService.userInDB(userId);
         const allProducts = await ProductModel.find({ user: userId });
         return allProducts;
     } catch (error) {

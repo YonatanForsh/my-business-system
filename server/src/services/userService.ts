@@ -50,6 +50,15 @@ const userLogin = async (user: loginDTO) => {
   }
 };
 
+const deleteUser = async (userId: string) => {
+  try {
+    const user = await userInDB(userId);
+    return await UserModel.findByIdAndDelete(userId);
+  } catch (error) {
+    throw new Error(`אירעה שגיאה בעת מחיקת המשתמש: ${error.message}`);
+  }
+};
+
 const validateUser = (user: loginDTO) => {
   if (!user.name || !user.password) {
     throw new Error("יש למלא את כל השדות");
@@ -75,8 +84,18 @@ const generateToken = (payload: any) => {
   return jwt.sign(payload, process.env.JWT_SECRETKEY!, { expiresIn: "1h" });
 };
 
+const userInDB = async (userId: string) => {
+  const user = await UserModel.findById(userId);
+  if (!user) {
+    throw new Error("משתמש לא קיים במערכת");
+  }
+  return user;
+};
+
 export default {
   createUser,
   updateUserDetails,
-  userLogin
+  userLogin,
+  deleteUser,
+  userInDB
 };
