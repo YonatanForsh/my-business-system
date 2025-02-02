@@ -30,6 +30,17 @@ const updateProductDetails = async (productId: string, product: ProductDTO) => {
     }
 };
 
+const resetStock = async (userId: string) => {
+    try {
+        await userService.userInDB(userId);
+        await ProductModel.updateMany({ user: userId }, { count: 0 });
+        return "המלאי אופס בהצלחה";
+    } catch (error) {
+        throw new Error(`אירעה שגיאה בעת איפוס המלאי: ${error.message}`);
+    }
+};
+
+
 const deleteProduct = async (productId: string) => {
     try {
         const product = await ProductModel.findByIdAndDelete(productId);
@@ -43,6 +54,6 @@ export default {
     getUserProducts,
     addProduct,
     updateProductDetails,
+    resetStock,
     deleteProduct
 };
-

@@ -1,10 +1,11 @@
 import { Router } from "express";
-import { addProduct, deleteProduct, getUserProducts, updateProductDetails } from "../controllers/productController";
+import { addProduct, deleteProduct, getUserProducts, resetStock, updateProductDetails } from "../controllers/productController";
 
 const productRouter = Router();
 
-productRouter.get("/user/:userId", getUserProducts);
+productRouter.get("/:userId", getUserProducts);
 productRouter.post("/", addProduct);
+productRouter.patch("/:userId", resetStock);
 productRouter.put("/:productId", updateProductDetails);
 productRouter.delete("/:productId", deleteProduct);
 

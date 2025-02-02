@@ -28,6 +28,15 @@ export const updateProductDetails = async (req: Request, res: Response) => {
     }
 };
 
+export const resetStock = async (req: Request, res: Response) => {
+    try {
+        const resetMessage = await productService.resetStock(req.params.userId);
+        res.status(200).json(resetMessage);
+    } catch (error) {
+        res.status(500).json((error as Error).message);
+    }
+};
+
 export const deleteProduct = async (req: Request, res: Response) => {
     try {
         const deletedProduct = await productService.deleteProduct(req.params.productId);
