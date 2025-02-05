@@ -5,7 +5,7 @@ export default function SideBar() {
   return (
     <div className="sideBar">
             {pages.map((page, index) => (
-                <button key={index}>{page}</button>
+                <button className='sideBarBtn' key={index}>{page}</button>
             ))}
     </div>
   )

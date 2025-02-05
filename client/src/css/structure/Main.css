@@ -1,0 +1,7 @@
+.Main{
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    direction: rtl;
+    margin: 0;
+}
