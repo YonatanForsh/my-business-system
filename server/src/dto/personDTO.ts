@@ -5,6 +5,6 @@ export interface personDTO {
     role: string
     name: string
     phone: string
-    email: string
+    email?: string
     note?: string
 };

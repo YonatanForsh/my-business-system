@@ -39,7 +39,8 @@ const personSchema = new Schema<IPerson>({
     },
     email: {
         type: String,
-        required: true,
+        required: false,
+        default: null,
         validate: {
             validator: (value: string) => {
                 return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
