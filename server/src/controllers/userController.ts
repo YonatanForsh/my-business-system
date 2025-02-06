@@ -12,6 +12,15 @@ export const register = async (req: Request<any, any, userDTO>, res: Response) =
     }
 };
 
+export const login = async (req: Request<any, any, loginDTO>, res: Response) => {
+    try {
+        const user = await userService.userLogin(req.body);
+        res.status(201).json(user);
+    } catch (error) {
+        res.status(500).json((error as Error).message);
+    }
+};
+
 export const updateUserDetails = async (req: Request<any, any, userDTO>, res: Response) => {
     try {
         const updatedUser = await userService.updateUserDetails(req.params.userId, req.body);
@@ -21,10 +30,10 @@ export const updateUserDetails = async (req: Request<any, any, userDTO>, res: Re
     }
 };
 
-export const login = async (req: Request<any, any, loginDTO>, res: Response) => {
+export const deleteUser = async (req: Request<any, any, userDTO>, res: Response) => {
     try {
-        const user = await userService.userLogin(req.body);
-        res.status(201).json(user);
+        const deleteMessage = await userService.deleteUser(req.params.userId);
+        res.status(200).json(deleteMessage);
     } catch (error) {
         res.status(500).json((error as Error).message);
     }
