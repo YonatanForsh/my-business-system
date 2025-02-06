@@ -1,4 +1,4 @@
-export interface ProductDTO {
+export interface IProduct {
     user: string
     name: string
     count: number

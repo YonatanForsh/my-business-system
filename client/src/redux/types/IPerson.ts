@@ -1,4 +1,4 @@
-export interface personDTO {
+export interface IPerson {
     user: string
     role: string
     name: string

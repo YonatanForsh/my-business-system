@@ -78,11 +78,11 @@ export const fetchDeleteUser = createAsyncThunk("user/:userId",
                 }
             )
             if (answer.status != 201) {
-                thunkApi.rejectWithValue('העדכון נכשל');
+                thunkApi.rejectWithValue('מחיקת משתמש נכשלה');
             } 
             return await answer.json();
         } catch (error) {
-            thunkApi.rejectWithValue(`העדכון נכשל : ${error}`);
+            thunkApi.rejectWithValue(`מחיקת משתמש נכשלה : ${error}`);
         }
     } 
 );
