@@ -41,7 +41,7 @@ export const fetchGetUserShortage = createAsyncThunk("shortage",
         } catch (error) {
             thunkApi.rejectWithValue(`טעינת החוסרים נכשלה : ${error}`);
         }
-    } 
+    }
 );
 
 export const fetchUpdateShortage = createAsyncThunk("shortage",
