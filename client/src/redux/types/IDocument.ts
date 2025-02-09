@@ -1,4 +1,4 @@
-export interface documentDTO {
+export interface IDocument {
     user: string
     type: documentType
     number: number

@@ -42,8 +42,8 @@ const addDocument = async (document: documentDTO) => {
 
 const updateDocument = async (documentId: string, document: documentDTO) => {
   try {
-    const updatedDocument = await DocumentModel.findByIdAndUpdate(
-      documentId,
+    const updatedDocument = await DocumentModel.findOneAndUpdate(
+      { _id: documentId, documentStatus: "שמור זמנית" },
       document,
         { new: true }
     );

@@ -45,14 +45,14 @@ export const fetchGetUserShortage = createAsyncThunk("shortage",
 );
 
 export const fetchUpdateShortage = createAsyncThunk("shortage",
-    async (taskDetails: {shortageId: string, shortage: IShortage}, thunkApi) => {
+    async (shortageDetails: {shortageId: string, shortage: IShortage}, thunkApi) => {
         try {
             const answer = await fetch(
-                `${BASE_URL}/${taskDetails.shortageId}`,
+                `${BASE_URL}/${shortageDetails.shortageId}`,
                 {
                     method: "PUT",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(taskDetails.shortage)
+                    body: JSON.stringify(shortageDetails.shortage)
                 }
             )
             if (answer.status != 200) {
