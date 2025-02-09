@@ -25,10 +25,10 @@ export const fetchAddProduct = createAsyncThunk("product",
 );
 
 export const fetchGetUserProducts = createAsyncThunk("product",
-    async (productId: string, thunkApi) => {
+    async (userId: string, thunkApi) => {
         try {
             const answer = await fetch(
-                `${BASE_URL}/${productId}`,
+                `${BASE_URL}/${userId}`,
                 {
                     method: "GET",
                     headers: { "Content-Type": "application/json" },
