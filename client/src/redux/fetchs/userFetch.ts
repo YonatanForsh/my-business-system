@@ -22,7 +22,7 @@ export const fetchRegister = createAsyncThunk("user/register",
         } catch (error) {
             thunkApi.rejectWithValue(`ההרשמה נכשלה : ${error}`);
         }
-    } 
+    }
 );
 
 export const fetchLogin = createAsyncThunk("user/login", 
