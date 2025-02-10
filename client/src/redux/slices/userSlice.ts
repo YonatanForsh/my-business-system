@@ -37,7 +37,7 @@ const userSlice = createSlice({
         state.error = null;
         state.user = { ...state.user, ...action.payload };
       })
-      .addCase(fetchDeleteUser.fulfilled, (state, action) => {
+      .addCase(fetchDeleteUser.fulfilled, (state) => {
         state.status = DataStatus.SUCCESS;
         state.error = null;
         state.user = null;
