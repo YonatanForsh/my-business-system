@@ -1,6 +1,10 @@
 import { createSlice, ActionReducerMapBuilder } from "@reduxjs/toolkit";
-import { DataStatus, userState } from "../types/reduxTypes";
-import { fetchDeleteUser, fetchLogin, fetchUpdateUser } from "../fetchs/userFetch";
+import { DataStatus, userState } from "../types/statesTypes";
+import {
+  fetchDeleteUser,
+  fetchLogin,
+  fetchUpdateUser,
+} from "../fetchs/userFetch";
 import { IUser } from "../types/IUser";
 
 const initialUserState: userState = {
@@ -13,7 +17,9 @@ const userSlice = createSlice({
   name: "user",
   initialState: initialUserState,
   reducers: {
-    logout: (state) => { state.user = null }
+    logout: (state) => {
+      state.user = null;
+    },
   },
   extraReducers(builder: ActionReducerMapBuilder<userState>) {
     builder
@@ -41,7 +47,7 @@ const userSlice = createSlice({
         state.status = DataStatus.SUCCESS;
         state.error = null;
         state.user = null;
-      })
+      });
   },
 });
 
