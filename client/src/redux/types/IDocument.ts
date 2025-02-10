@@ -1,4 +1,5 @@
 export interface IDocument {
+    _id: string
     user: string
     type: documentType
     number: number
