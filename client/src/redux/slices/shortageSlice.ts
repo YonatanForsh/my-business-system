@@ -1,7 +1,7 @@
 import { createSlice, ActionReducerMapBuilder } from "@reduxjs/toolkit";
 import { DataStatus, shortageState } from "../types/statesTypes";
 import { fetchAddShortage, fetchDeleteShortage, fetchGetUserShortage, fetchUpdateShortage } from "../fetchs/shortageFetch";
-import { IShortage } from "../types/IShortage";
+import { ShortageResponse } from "../types/IShortage";
 
 const initialShortageState: shortageState = {
   error: null,
@@ -28,7 +28,7 @@ const shortageSlice = createSlice({
           .addCase(fetchGetUserShortage.fulfilled, (state, action) => {
             state.status = DataStatus.SUCCESS;
             state.error = null;
-            state.shortages = action.payload as unknown as IShortage [];
+            state.shortages = action.payload as unknown as ShortageResponse [];
           })
           .addCase(fetchUpdateShortage.fulfilled, (state, action) => {
             state.status = DataStatus.SUCCESS;

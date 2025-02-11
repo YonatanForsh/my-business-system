@@ -1,10 +1,10 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { IShortage } from "../types/IShortage";
+import { ShortageRequest, ShortageResponse } from "../types/IShortage";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL + 'shortage';
 
-export const fetchAddShortage = createAsyncThunk("shortage",
-    async (shortage: IShortage, thunkApi) => {
+export const fetchAddShortage = createAsyncThunk<ShortageResponse, ShortageRequest>("shortage/create",
+    async (shortage: ShortageRequest, thunkApi) => {
         try {
             const answer = await fetch(
                 `${BASE_URL}`,
@@ -24,7 +24,7 @@ export const fetchAddShortage = createAsyncThunk("shortage",
     } 
 );
 
-export const fetchGetUserShortage = createAsyncThunk("shortage",
+export const fetchGetUserShortage = createAsyncThunk<ShortageResponse[], string>("shortage/get",
     async (userId: string, thunkApi) => {
         try {
             const answer = await fetch(
@@ -44,8 +44,8 @@ export const fetchGetUserShortage = createAsyncThunk("shortage",
     }
 );
 
-export const fetchUpdateShortage = createAsyncThunk("shortage",
-    async (shortageDetails: {shortageId: string, shortage: IShortage}, thunkApi) => {
+export const fetchUpdateShortage = createAsyncThunk<ShortageResponse, { shortageId: string, shortage: ShortageRequest }>("shortage/update",
+    async (shortageDetails: {shortageId: string, shortage: ShortageRequest}, thunkApi) => {
         try {
             const answer = await fetch(
                 `${BASE_URL}/${shortageDetails.shortageId}`,
@@ -65,7 +65,7 @@ export const fetchUpdateShortage = createAsyncThunk("shortage",
     }
 );
 
-export const fetchDeleteShortage = createAsyncThunk("shortage",
+export const fetchDeleteShortage = createAsyncThunk<ShortageResponse, string>("shortage/delete",
     async (shortageId: string, thunkApi) => {
         try {
             const answer = await fetch(

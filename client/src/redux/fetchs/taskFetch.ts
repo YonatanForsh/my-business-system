@@ -24,7 +24,7 @@ export const fetchAddTask = createAsyncThunk<TaskResponse, TaskRequest>("task/cr
     }
 );
 
-export const fetchGetUserTasks = createAsyncThunk<TaskResponse, string>("task/get",
+export const fetchGetUserTasks = createAsyncThunk<TaskResponse[], string>("task/get",
     async (taskId: string, thunkApi) => {
         try {
             const answer = await fetch(
