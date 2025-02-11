@@ -8,7 +8,7 @@ import {
 } from "../fetchs/taskFetch";
 import { ITask } from "../types/ITask";
 
-const initialTasksState: taskState = {
+const initialTaskState: taskState = {
   error: null,
   status: DataStatus.IDLE,
   tasks: null,
@@ -16,7 +16,7 @@ const initialTasksState: taskState = {
 
 const taskSlice = createSlice({
   name: "task",
-  initialState: initialTasksState,
+  initialState: initialTaskState,
   reducers: {},
   extraReducers(builder: ActionReducerMapBuilder<taskState>) {
     builder
