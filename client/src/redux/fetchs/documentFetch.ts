@@ -1,10 +1,10 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { IDocument } from "../types/IDocument";
+import { DocumentRequest, DocumentResponse } from "../types/IDocument";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL + 'document';
 
-export const fetchAddDocument = createAsyncThunk("document",
-    async (document: IDocument, thunkApi) => {
+export const fetchAddDocument = createAsyncThunk<DocumentResponse, DocumentRequest>("document/create",
+    async (document: DocumentRequest, thunkApi) => {
         try {
             const answer = await fetch(
                 `${BASE_URL}`,
@@ -24,7 +24,7 @@ export const fetchAddDocument = createAsyncThunk("document",
     }
 );
 
-export const fetchGetUserDocuments = createAsyncThunk("document",
+export const fetchGetUserDocuments = createAsyncThunk<DocumentResponse[], string>("document/get",
     async (userId: string, thunkApi) => {
         try {
             const answer = await fetch(
@@ -44,8 +44,8 @@ export const fetchGetUserDocuments = createAsyncThunk("document",
     } 
 );
 
-export const fetchGetUserDocumentsByType = createAsyncThunk("document",
-    async (orderDetails: { userId: string, type: string }, thunkApi) => {
+export const fetchGetUserDocumentsByType = createAsyncThunk<DocumentResponse[], { userId: string, type: string }>("document/getByType",
+    async (orderDetails: {userId: string, type: string}, thunkApi) => {
         try {
             const answer = await fetch(
                 `${BASE_URL}/${orderDetails.userId}/${orderDetails.type}`,
@@ -64,8 +64,8 @@ export const fetchGetUserDocumentsByType = createAsyncThunk("document",
     } 
 );
 
-export const fetchUpdateDocument = createAsyncThunk("document",
-    async (documentDetails: {documentId: string, document: IDocument}, thunkApi) => {
+export const fetchUpdateDocument = createAsyncThunk<DocumentResponse[], { documentId: string, document: DocumentRequest}>("document/update",
+    async (documentDetails: {documentId: string, document: DocumentRequest}, thunkApi) => {
         try {
             const answer = await fetch(
                 `${BASE_URL}/${documentDetails.documentId}`,
@@ -85,7 +85,7 @@ export const fetchUpdateDocument = createAsyncThunk("document",
     }
 );
 
-export const fetchDeleteDocument = createAsyncThunk("document",
+export const fetchDeleteDocument = createAsyncThunk<DocumentResponse, string>("document/delete",
     async (documentId: string, thunkApi) => {
         try {
             const answer = await fetch(

@@ -1,4 +1,17 @@
-export interface IDocument {
+export interface DocumentRequest {
+    _id: string
+    user: string
+    type: documentType
+    number: number
+    date: Date
+    person: string
+    documentStatus: documentStatus
+    orderStatus: orderStatus
+    productList: IDocumentProduct []
+    note?: string
+};
+
+export interface DocumentResponse {
     _id: string
     user: string
     type: documentType
