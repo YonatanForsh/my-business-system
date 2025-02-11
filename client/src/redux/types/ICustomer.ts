@@ -1,4 +1,4 @@
-export interface IPerson {
+export interface ICustomer {
     _id: string
     user: string
     role: string
