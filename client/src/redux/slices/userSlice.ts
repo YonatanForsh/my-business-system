@@ -5,7 +5,7 @@ import {
   fetchLogin,
   fetchUpdateUser,
 } from "../fetchs/userFetch";
-import { IUser } from "../types/IUser";
+import { UserResponse } from "../types/IUser";
 
 const initialUserState: userState = {
   error: null,
@@ -31,7 +31,7 @@ const userSlice = createSlice({
       .addCase(fetchLogin.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;
         state.error = null;
-        state.user = action.payload as unknown as IUser;
+        state.user = action.payload as unknown as UserResponse;
       })
       .addCase(fetchLogin.rejected, (state, action) => {
         state.status = DataStatus.FAILED;

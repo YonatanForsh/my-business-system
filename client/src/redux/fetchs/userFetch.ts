@@ -1,11 +1,11 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { IUser } from "../types/IUser";
-import { ILogin } from "../types/ILogin";
+import { UserResponse, UserRequest } from "../types/IUser";
+import { LoginRequest } from "../types/ILogin";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL + 'user';
 
-export const fetchRegister = createAsyncThunk("user/register",
-    async (newUser: IUser, thunkApi) => {
+export const fetchRegister = createAsyncThunk<UserResponse, UserRequest>("user/register",
+    async (newUser: UserRequest, thunkApi) => {
         try {
             const answer = await fetch(
                 `${BASE_URL}/register`,
@@ -25,8 +25,8 @@ export const fetchRegister = createAsyncThunk("user/register",
     }
 );
 
-export const fetchLogin = createAsyncThunk("user/login", 
-    async (login: ILogin, thunkApi) => {
+export const fetchLogin = createAsyncThunk<UserResponse, LoginRequest>("user/login", 
+    async (login: LoginRequest, thunkApi) => {
         try {
             const answer = await fetch(
                 `${BASE_URL}/login`,
@@ -46,8 +46,8 @@ export const fetchLogin = createAsyncThunk("user/login",
     }
 );
 
-export const fetchUpdateUser = createAsyncThunk("user/:userId",
-    async (userDetails: {userId: string, user: IUser}, thunkApi) => {
+export const fetchUpdateUser = createAsyncThunk<UserResponse, { userId: string; user: UserRequest }>("user/update",
+    async (userDetails: {userId: string, user: UserRequest}, thunkApi) => {
         try {
             const answer = await fetch(
                 `${BASE_URL}/${userDetails.userId}`,
@@ -67,7 +67,7 @@ export const fetchUpdateUser = createAsyncThunk("user/:userId",
     } 
 );
 
-export const fetchDeleteUser = createAsyncThunk("user/:userId",
+export const fetchDeleteUser = createAsyncThunk("user/delete",
     async (userId: string, thunkApi) => {
         try {
             const answer = await fetch(
