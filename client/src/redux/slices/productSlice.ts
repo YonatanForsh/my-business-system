@@ -1,6 +1,6 @@
 import { createSlice, ActionReducerMapBuilder } from "@reduxjs/toolkit";
 import { DataStatus, productState } from "../types/statesTypes";
-import { IProduct } from "../types/IProduct";
+import { ProductResponse } from "../types/IProduct";
 import { fetchAddProduct, fetchDeleteProduct, fetchGetUserProducts, fetchResetStock, fetchUpdateProduct } from "../fetchs/productFetch";
 
 const initialProductState: productState = {
@@ -18,7 +18,7 @@ const productSlice = createSlice({
       .addCase(fetchAddProduct.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;
         state.error = null;
-        state.products?.push(action.payload as unknown as IProduct);
+        state.products?.push(action.payload as unknown as ProductResponse);
       })
       .addCase(fetchGetUserProducts.pending, (state) => {
         state.status = DataStatus.LOADING;
@@ -28,7 +28,7 @@ const productSlice = createSlice({
       .addCase(fetchGetUserProducts.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;
         state.error = null;
-        state.products = action.payload as unknown as IProduct[];
+        state.products = action.payload as unknown as ProductResponse[];
       })
       .addCase(fetchUpdateProduct.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;

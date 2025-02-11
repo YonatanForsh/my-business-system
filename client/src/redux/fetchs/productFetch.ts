@@ -1,10 +1,10 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { IProduct } from "../types/IProduct";
+import { ProductRequest, ProductResponse } from "../types/IProduct";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL + 'product';
 
-export const fetchAddProduct = createAsyncThunk("product",
-    async (product: IProduct, thunkApi) => {
+export const fetchAddProduct = createAsyncThunk<ProductResponse, ProductRequest>("product/create",
+    async (product: ProductRequest, thunkApi) => {
         try {
             const answer = await fetch(
                 `${BASE_URL}`,
@@ -24,7 +24,7 @@ export const fetchAddProduct = createAsyncThunk("product",
     } 
 );
 
-export const fetchGetUserProducts = createAsyncThunk("product",
+export const fetchGetUserProducts = createAsyncThunk<ProductResponse, string>("product/get",
     async (userId: string, thunkApi) => {
         try {
             const answer = await fetch(
@@ -44,8 +44,8 @@ export const fetchGetUserProducts = createAsyncThunk("product",
     } 
 );
 
-export const fetchUpdateProduct = createAsyncThunk("product",
-    async (productDetails: {productId: string, product: IProduct}, thunkApi) => {
+export const fetchUpdateProduct = createAsyncThunk<ProductResponse, { productId: string, product: ProductRequest }>("product/update",
+    async (productDetails: {productId: string, product: ProductRequest}, thunkApi) => {
         try {
             const answer = await fetch(
                 `${BASE_URL}/${productDetails.productId}`,
@@ -65,7 +65,7 @@ export const fetchUpdateProduct = createAsyncThunk("product",
     }
 );
 
-export const fetchResetStock = createAsyncThunk("product",
+export const fetchResetStock = createAsyncThunk<string, string>("product/resetstock",
     async (userId: string, thunkApi) => {
         try {
             const answer = await fetch(
@@ -85,7 +85,7 @@ export const fetchResetStock = createAsyncThunk("product",
     } 
 );
 
-export const fetchDeleteProduct = createAsyncThunk("product",
+export const fetchDeleteProduct = createAsyncThunk<ProductResponse, string>("product/delete",
     async (productId: string, thunkApi) => {
         try {
             const answer = await fetch(
