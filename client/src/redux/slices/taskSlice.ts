@@ -6,7 +6,7 @@ import {
   fetchGetUserTasks,
   fetchUpdateTask,
 } from "../fetchs/taskFetch";
-import { ITask } from "../types/ITask";
+import { TaskResponse } from "../types/ITask";
 
 const initialTaskState: taskState = {
   error: null,
@@ -23,7 +23,7 @@ const taskSlice = createSlice({
       .addCase(fetchAddTask.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;
         state.error = null;
-        state.tasks?.push(action.payload as unknown as ITask);
+        state.tasks?.push(action.payload as unknown as TaskResponse);
       })
       .addCase(fetchGetUserTasks.pending, (state) => {
         state.status = DataStatus.LOADING;
@@ -33,7 +33,7 @@ const taskSlice = createSlice({
       .addCase(fetchGetUserTasks.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;
         state.error = null;
-        state.tasks = action.payload as unknown as ITask[];
+        state.tasks = action.payload as unknown as TaskResponse[];
       })
       .addCase(fetchUpdateTask.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;

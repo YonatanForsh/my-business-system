@@ -1,10 +1,10 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { ITask } from "../types/ITask";
+import { TaskRequest, TaskResponse } from "../types/ITask";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL + 'task';
 
-export const fetchAddTask = createAsyncThunk("task",
-    async (task: ITask, thunkApi) => {
+export const fetchAddTask = createAsyncThunk<TaskResponse, TaskRequest>("task/create",
+    async (task: TaskRequest, thunkApi) => {
         try {
             const answer = await fetch(
                 `${BASE_URL}`,
@@ -21,10 +21,10 @@ export const fetchAddTask = createAsyncThunk("task",
         } catch (error) {
             thunkApi.rejectWithValue(`הוספת משימה נכשלה : ${error}`);
         }
-    } 
+    }
 );
 
-export const fetchGetUserTasks = createAsyncThunk("task",
+export const fetchGetUserTasks = createAsyncThunk<TaskResponse, string>("task/get",
     async (taskId: string, thunkApi) => {
         try {
             const answer = await fetch(
@@ -44,8 +44,8 @@ export const fetchGetUserTasks = createAsyncThunk("task",
     } 
 );
 
-export const fetchUpdateTask = createAsyncThunk("task",
-    async (taskDetails: {taskId: string, task: ITask}, thunkApi) => {
+export const fetchUpdateTask = createAsyncThunk<TaskResponse, { taskId: string, task: TaskRequest }>("task/update",
+    async (taskDetails: {taskId: string, task: TaskRequest}, thunkApi) => {
         try {
             const answer = await fetch(
                 `${BASE_URL}/${taskDetails.taskId}`,
@@ -65,7 +65,7 @@ export const fetchUpdateTask = createAsyncThunk("task",
     } 
 );
 
-export const fetchDeleteTask = createAsyncThunk("task",
+export const fetchDeleteTask = createAsyncThunk<TaskResponse, string>("task/delete",
     async (taskId: string, thunkApi) => {
         try {
             const answer = await fetch(

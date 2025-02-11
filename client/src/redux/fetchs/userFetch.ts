@@ -67,7 +67,7 @@ export const fetchUpdateUser = createAsyncThunk<UserResponse, { userId: string; 
     } 
 );
 
-export const fetchDeleteUser = createAsyncThunk("user/delete",
+export const fetchDeleteUser = createAsyncThunk<UserResponse, string>("user/delete",
     async (userId: string, thunkApi) => {
         try {
             const answer = await fetch(
