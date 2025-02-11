@@ -24,7 +24,7 @@ export const fetchAddDocument = createAsyncThunk("document",
     }
 );
 
-export const fetchGetUserDocument = createAsyncThunk("document",
+export const fetchGetUserDocuments = createAsyncThunk("document",
     async (userId: string, thunkApi) => {
         try {
             const answer = await fetch(
