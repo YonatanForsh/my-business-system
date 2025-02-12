@@ -6,7 +6,7 @@ import {
   fetchGetUserCustomers,
   fetchUpdateCustomer,
 } from "../fetchs/customerFetch";
-import { ICustomer } from "../types/ICustomer";
+import { CustomerResponse } from "../types/ICustomer";
 
 const initialCustomerState: customerState = {
   error: null,
@@ -23,7 +23,7 @@ const customerSlice = createSlice({
       .addCase(fetchAddCustomer.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;
         state.error = null;
-        state.customers?.push(action.payload as unknown as ICustomer);
+        state.customers?.push(action.payload as unknown as CustomerResponse);
       })
       .addCase(fetchGetUserCustomers.pending, (state) => {
         state.status = DataStatus.LOADING;
@@ -33,7 +33,7 @@ const customerSlice = createSlice({
       .addCase(fetchGetUserCustomers.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;
         state.error = null;
-        state.customers = action.payload as unknown as ICustomer[];
+        state.customers = action.payload as unknown as CustomerResponse[];
       })
       .addCase(fetchUpdateCustomer.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;

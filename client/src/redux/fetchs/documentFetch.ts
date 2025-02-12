@@ -64,7 +64,7 @@ export const fetchGetUserDocumentsByType = createAsyncThunk<DocumentResponse[], 
     } 
 );
 
-export const fetchUpdateDocument = createAsyncThunk<DocumentResponse[], { documentId: string, document: DocumentRequest}>("document/update",
+export const fetchUpdateDocument = createAsyncThunk<DocumentResponse, { documentId: string, document: DocumentRequest}>("document/update",
     async (documentDetails: {documentId: string, document: DocumentRequest}, thunkApi) => {
         try {
             const answer = await fetch(

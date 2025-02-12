@@ -1,11 +1,11 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { ICustomer } from "../types/ICustomer";
+import { CustomerRequest, CustomerResponse } from "../types/ICustomer";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL + "person";
 
-export const fetchAddCustomer = createAsyncThunk(
-  "person",
-  async (customer: ICustomer, thunkApi) => {
+export const fetchAddCustomer = createAsyncThunk<CustomerResponse, CustomerRequest>(
+  "customer/add",
+  async (customer: CustomerRequest, thunkApi) => {
     try {
       const answer = await fetch(`${BASE_URL}`, {
         method: "POST",
@@ -22,8 +22,8 @@ export const fetchAddCustomer = createAsyncThunk(
   }
 );
 
-export const fetchGetUserCustomers = createAsyncThunk(
-  "person",
+export const fetchGetUserCustomers = createAsyncThunk<CustomerResponse[], string>(
+  "customer/get",
   async (userId: string , thunkApi) => {
     try {
       const answer = await fetch(
@@ -43,9 +43,9 @@ export const fetchGetUserCustomers = createAsyncThunk(
   }
 );
 
-export const fetchUpdateCustomer = createAsyncThunk(
-  "person",
-  async (personDetails: { personId: string; person: ICustomer }, thunkApi) => {
+export const fetchUpdateCustomer = createAsyncThunk<CustomerResponse, { personId: string; person: CustomerRequest }>(
+  "customer/update",
+  async (personDetails: { personId: string; person: CustomerRequest }, thunkApi) => {
     try {
       const answer = await fetch(`${BASE_URL}/${personDetails.personId}`, {
         method: "PUT",
@@ -62,8 +62,8 @@ export const fetchUpdateCustomer = createAsyncThunk(
   }
 );
 
-export const fetchDeleteCustomer = createAsyncThunk(
-  "person",
+export const fetchDeleteCustomer = createAsyncThunk<CustomerResponse, string>(
+  "customer/delete",
   async (personId: string, thunkApi) => {
     try {
       const answer = await fetch(`${BASE_URL}/${personId}`, {
