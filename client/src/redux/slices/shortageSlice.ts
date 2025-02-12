@@ -6,7 +6,7 @@ import { ShortageResponse } from "../types/IShortage";
 const initialShortageState: shortageState = {
   error: null,
   status: DataStatus.IDLE,
-  shortages: null,
+  shortages: [],
 };
 
 const shortageSlice = createSlice({
@@ -23,7 +23,7 @@ const shortageSlice = createSlice({
           .addCase(fetchGetUserShortage.pending, (state) => {
             state.status = DataStatus.LOADING;
             state.error = null;
-            state.shortages = null;
+            state.shortages = [];
           })
           .addCase(fetchGetUserShortage.fulfilled, (state, action) => {
             state.status = DataStatus.SUCCESS;

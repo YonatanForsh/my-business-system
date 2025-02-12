@@ -6,7 +6,7 @@ import { fetchAddProvider, fetchDeleteProvider, fetchGetUserProviders, fetchUpda
 const initialProviderState: providerState = {
   error: null,
   status: DataStatus.IDLE,
-  providers: null,
+  providers: [],
 };
 
 const providerSlice = createSlice({
@@ -23,7 +23,7 @@ const providerSlice = createSlice({
       .addCase(fetchGetUserProviders.pending, (state) => {
         state.status = DataStatus.LOADING;
         state.error = null;
-        state.providers = null;
+        state.providers = [];
       })
       .addCase(fetchGetUserProviders.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;

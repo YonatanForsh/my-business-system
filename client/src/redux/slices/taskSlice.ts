@@ -11,7 +11,7 @@ import { TaskResponse } from "../types/ITask";
 const initialTaskState: taskState = {
   error: null,
   status: DataStatus.IDLE,
-  tasks: null,
+  tasks: [],
 };
 
 const taskSlice = createSlice({
@@ -28,7 +28,7 @@ const taskSlice = createSlice({
       .addCase(fetchGetUserTasks.pending, (state) => {
         state.status = DataStatus.LOADING;
         state.error = null;
-        state.tasks = null;
+        state.tasks = [];
       })
       .addCase(fetchGetUserTasks.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;

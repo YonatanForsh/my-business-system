@@ -22,35 +22,35 @@ export interface userState {
 export interface taskState {
   error: string | null;
   status: DataStatus;
-  tasks: null | TaskResponse[];
+  tasks: TaskResponse[];
 }
 
 export interface productState {
   error: string | null;
   status: DataStatus;
-  products: null | ProductResponse[];
+  products: ProductResponse[];
 }
 
 export interface shortageState {
   error: string | null;
   status: DataStatus;
-  shortages: null | ShortageResponse[];
+  shortages: ShortageResponse[];
 }
 
 export interface documentState {
   error: string | null;
   status: DataStatus;
-  documents: null | DocumentResponse[];
+  documents: DocumentResponse[];
 }
 
 export interface customerState {
   error: string | null;
   status: DataStatus;
-  customers: null | CustomerResponse[];
+  customers: CustomerResponse[];
 }
 
 export interface providerState {
   error: string | null;
   status: DataStatus;
-  providers: null | ProviderResponse[];
+  providers: ProviderResponse[];
 }

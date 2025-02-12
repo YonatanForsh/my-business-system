@@ -6,7 +6,7 @@ import { DocumentResponse } from "../types/IDocument";
 const initialDocumentState: documentState = {
   error: null,
   status: DataStatus.IDLE,
-  documents: null,
+  documents: [],
 };
 
 const documentSlice = createSlice({
@@ -23,7 +23,7 @@ const documentSlice = createSlice({
       .addCase(fetchGetUserDocuments.pending, (state) => {
         state.status = DataStatus.LOADING;
         state.error = null;
-        state.documents = null;
+        state.documents = [];
       })
       .addCase(fetchGetUserDocuments.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;

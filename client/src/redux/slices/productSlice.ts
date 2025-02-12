@@ -6,7 +6,7 @@ import { fetchAddProduct, fetchDeleteProduct, fetchGetUserProducts, fetchResetSt
 const initialProductState: productState = {
   error: null,
   status: DataStatus.IDLE,
-  products: null,
+  products: [],
 };
 
 const productSlice = createSlice({
@@ -23,7 +23,7 @@ const productSlice = createSlice({
       .addCase(fetchGetUserProducts.pending, (state) => {
         state.status = DataStatus.LOADING;
         state.error = null;
-        state.products = null;
+        state.products = [];
       })
       .addCase(fetchGetUserProducts.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;

@@ -11,7 +11,7 @@ import { CustomerResponse } from "../types/ICustomer";
 const initialCustomerState: customerState = {
   error: null,
   status: DataStatus.IDLE,
-  customers: null,
+  customers: [],
 };
 
 const customerSlice = createSlice({
@@ -28,7 +28,7 @@ const customerSlice = createSlice({
       .addCase(fetchGetUserCustomers.pending, (state) => {
         state.status = DataStatus.LOADING;
         state.error = null;
-        state.customers = null;
+        state.customers = [];
       })
       .addCase(fetchGetUserCustomers.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;
