@@ -1,11 +1,13 @@
-@import "./theme.css";
-@import "./fonts.css";
-@import "./structure/App.css";
-@import "./structure/Main.css";
-@import "./structure/SideBar.css";
-@import "./structure/Content.css";
-@import "./structure/HomePage.css";
+@import "./design/fonts.css";
+@import "./design/theme.css";
+
 @import "./elements/button.css";
+@import "./elements/tags.css";
+
+@import "./structure/form.css";
+@import "./structure/App.css";
+@import "./structure/SideBar.css";
+@import "./structure/HomePage.css";
 
 h1{
     font-family: var(--primary-font);

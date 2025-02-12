@@ -1,0 +1,14 @@
+:root{
+    /* צבעים כלליים */
+    --create-color: #28a745;
+    --warning-color: #ffc107;
+    --delete-color: #dc3545;
+
+    /* צבעי רקעים */
+    --information-bgc-color:  #f9f9f9;
+
+    /* צבעי כפתורים */
+    --form-button-color: #17a2b8;
+    --information-button-color: #17a2b8;
+    --button-text-color: white;
+}
