@@ -4,7 +4,7 @@ import { CustomerRequest, CustomerResponse } from "../types/ICustomer";
 const BASE_URL = import.meta.env.VITE_BASE_URL + "person";
 
 export const fetchAddCustomer = createAsyncThunk<CustomerResponse, CustomerRequest>(
-  "customer/add",
+  "customer/create",
   async (customer: CustomerRequest, thunkApi) => {
     try {
       const answer = await fetch(`${BASE_URL}`, {

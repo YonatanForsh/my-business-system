@@ -1,6 +1,6 @@
 import { createSlice, ActionReducerMapBuilder } from "@reduxjs/toolkit";
 import { providerState, DataStatus } from "../types/statesTypes";
-import { IProvider } from "../types/IProvider";
+import { ProviderResponse } from "../types/IProvider";
 import { fetchAddProvider, fetchDeleteProvider, fetchGetUserProviders, fetchUpdateProvider } from "../fetchs/providerFetch";
 
 const initialProviderState: providerState = {
@@ -18,7 +18,7 @@ const providerSlice = createSlice({
       .addCase(fetchAddProvider.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;
         state.error = null;
-        state.providers?.push(action.payload as unknown as IProvider);
+        state.providers?.push(action.payload as unknown as ProviderResponse);
       })
       .addCase(fetchGetUserProviders.pending, (state) => {
         state.status = DataStatus.LOADING;
@@ -28,7 +28,7 @@ const providerSlice = createSlice({
       .addCase(fetchGetUserProviders.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;
         state.error = null;
-        state.providers = action.payload as unknown as IProvider[];
+        state.providers = action.payload as unknown as ProviderResponse[];
       })
       .addCase(fetchUpdateProvider.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;

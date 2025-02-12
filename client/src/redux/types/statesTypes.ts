@@ -1,10 +1,10 @@
-import { IDocument } from "./IDocument";
-import { ICustomer } from "./ICustomer";
-import { IProduct } from "./IProduct";
-import { IProvider } from "./IProvider";
-import { IShortage } from "./IShortage";
-import { ITask } from "./ITask";
-import { IUser } from "./IUser";
+import { DocumentResponse } from "./IDocument";
+import { CustomerResponse } from "./ICustomer";
+import { ProductResponse } from "./IProduct";
+import { ProviderResponse } from "./IProvider";
+import { ShortageResponse } from "./IShortage";
+import { UserResponse } from "./IUser";
+import { TaskResponse } from "./ITask";
 
 export enum DataStatus {
   LOADING = "LOADING",
@@ -16,41 +16,41 @@ export enum DataStatus {
 export interface userState {
   error: string | null;
   status: DataStatus;
-  user: null | IUser;
+  user: null | UserResponse;
 }
 
 export interface taskState {
   error: string | null;
   status: DataStatus;
-  tasks: null | ITask[];
+  tasks: null | TaskResponse[];
 }
 
 export interface productState {
   error: string | null;
   status: DataStatus;
-  products: null | IProduct[];
+  products: null | ProductResponse[];
 }
 
 export interface shortageState {
   error: string | null;
   status: DataStatus;
-  shortages: null | IShortage[];
+  shortages: null | ShortageResponse[];
 }
 
 export interface documentState {
   error: string | null;
   status: DataStatus;
-  documents: null | IDocument[];
+  documents: null | DocumentResponse[];
 }
 
 export interface customerState {
   error: string | null;
   status: DataStatus;
-  customers: null | ICustomer[];
+  customers: null | CustomerResponse[];
 }
 
 export interface providerState {
   error: string | null;
   status: DataStatus;
-  providers: null | IProvider[];
+  providers: null | ProviderResponse[];
 }

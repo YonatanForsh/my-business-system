@@ -1,10 +1,10 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { IProvider } from "../types/IProvider";
+import { ProviderRequest, ProviderResponse } from "../types/IProvider";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL + 'person';
 
-export const fetchAddProvider = createAsyncThunk("person",
-    async (provider: IProvider, thunkApi) => {
+export const fetchAddProvider = createAsyncThunk<ProviderResponse, ProviderRequest>("provider/create",
+    async (provider: ProviderRequest, thunkApi) => {
         try {
             const answer = await fetch(
                 `${BASE_URL}`,
@@ -24,7 +24,7 @@ export const fetchAddProvider = createAsyncThunk("person",
     } 
 );
 
-export const fetchGetUserProviders = createAsyncThunk("person",
+export const fetchGetUserProviders = createAsyncThunk<ProviderResponse[], string>("provider/get",
     async (userId: string, thunkApi) => {
         try {
             const answer = await fetch(
@@ -44,8 +44,8 @@ export const fetchGetUserProviders = createAsyncThunk("person",
     }
 );
 
-export const fetchUpdateProvider = createAsyncThunk("person",
-    async (providerDetails: {providerId: string, provider: IProvider}, thunkApi) => {
+export const fetchUpdateProvider = createAsyncThunk<ProviderResponse, { providerId: string, provider: ProviderRequest }>("provider/update",
+    async (providerDetails: {providerId: string, provider: ProviderRequest}, thunkApi) => {
         try {
             const answer = await fetch(
                 `${BASE_URL}/${providerDetails.providerId}`,
@@ -65,7 +65,7 @@ export const fetchUpdateProvider = createAsyncThunk("person",
     }
 );
 
-export const fetchDeleteProvider = createAsyncThunk("person",
+export const fetchDeleteProvider = createAsyncThunk<ProviderResponse, string>("provider/delete",
     async (providerId: string, thunkApi) => {
         try {
             const answer = await fetch(
