@@ -5,3 +5,19 @@ body{
     height: 100vh;
     margin: 0;
 }
+
+h1{
+    font-family: var(--primary-font);
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.form-group label {
+    display: block;
+    direction: rtl;
+    margin-bottom: 15px;
+    font-weight: bold;
+    font-family: var(--primary-font);
+    color: black;
+}

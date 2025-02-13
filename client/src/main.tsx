@@ -1,5 +1,5 @@
 import "./css/index.css";
-import router from "./components/routes";
+import router from "./routes";
 import store from "./redux/store";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

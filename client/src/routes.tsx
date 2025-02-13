@@ -1,15 +1,15 @@
 import { createBrowserRouter } from "react-router-dom";
-import App from "../App";
-import Login from "./auth/Login";
-import Register from "./auth/Register";
-import Customers from "./pages/Customers";
-import Documents from "./pages/Documents";
-import HomePage from "./pages/HomePage";
-import Percurment from "./pages/Percurment";
-import Providers from "./pages/Providers";
-import Settings from "./pages/Settings";
-import Shortages from "./pages/Shortages";
-import Stock from "./pages/Stock";
+import App from "./App";
+import Login from "./components/auth/Login";
+import Register from "./components/auth/Register";
+import Customers from "./components/pages/Customers";
+import Documents from "./components/pages/Documents";
+import HomePage from "./components/pages/HomePage";
+import Percurment from "./components/pages/Percurment";
+import Providers from "./components/pages/Providers";
+import Settings from "./components/pages/Settings";
+import Shortages from "./components/pages/Shortages";
+import Stock from "./components/pages/Stock";
 
 const routes = createBrowserRouter([
     {
