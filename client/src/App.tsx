@@ -1,10 +1,10 @@
 import { Outlet, useNavigate } from "react-router-dom";
 import SideBar from "./components/universal/SideBar";
 import { useEffect } from "react";
-import { useAppSelector } from "./redux/store";
+import { useStoreSelector } from "./redux/store";
 
 export default function App() {
-  const user = useAppSelector((state) => state.user.user);
+  const user = useStoreSelector((state) => state.user.user);
   const navigate = useNavigate();
   
   useEffect(() => {
@@ -15,8 +15,13 @@ export default function App() {
 
   return (
     <div className="app">
-      <Outlet />
-      <SideBar />
+      <h1 className="title">{user?.name} שלום</h1>
+      <div className="mainDiv">
+        <div className="content">
+          <Outlet />
+        </div>
+        <SideBar />
+      </div>
     </div>
   )
 }

@@ -25,7 +25,7 @@ export interface DocumentResponse {
 };
 
 export interface IDocumentProduct {
-    product: string
+    productId: string
     count: number
     isReady: boolean | number
 };

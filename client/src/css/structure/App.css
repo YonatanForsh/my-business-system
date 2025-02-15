@@ -1,6 +1,28 @@
 .app{
     display: flex;
+    flex-direction: column;
     height: 100vh;
     width: 100vw;
     margin: auto 0;
+}
+
+.title{
+    margin-top: 8px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--buffering-border-color);
+}
+
+.mainDiv{
+    display: flex;
+    height: 100%;
+}
+
+.content{
+    display: flex;
+    direction: rtl;
+    justify-content: space-evenly;
+    width: 100%;
+    text-align: center
 }

@@ -1,9 +1,9 @@
 .sideBar{
     display: flex;
     flex-direction: column;
-    width: 20%;
-    height: 90vh;
+    width: 15%;
     padding: 20px;
-    margin: 5px;
-    border: 1px solid #000000;
+    margin-bottom: 20px;
+    margin-top: 15px;
+    border-left: 3px solid var(--buffering-border-color);
 }

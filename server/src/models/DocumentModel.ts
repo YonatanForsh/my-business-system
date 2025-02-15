@@ -13,7 +13,7 @@ export interface IDocument extends Document {
 };
 
 export interface IDocumentProduct {
-    product: ObjectId | string
+    productId: ObjectId | string
     count: number
     isReady: boolean | number
 };
@@ -50,7 +50,7 @@ const documentSchema = new Schema<IDocument>({
     },
     productList: {
         type: [{
-            product: {
+            productId: {
                 type: Schema.Types.ObjectId || String,
                 ref: 'product',
             },

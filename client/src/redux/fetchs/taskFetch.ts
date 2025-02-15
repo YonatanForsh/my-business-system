@@ -36,7 +36,7 @@ export const fetchGetUserTasks = createAsyncThunk<TaskResponse[], string>("task/
             )
             if (answer.status != 200) {
                 thunkApi.rejectWithValue('טעינת המשימות נכשלה');
-            } 
+            }
             return await answer.json();
         } catch (error) {
             thunkApi.rejectWithValue(`טעינת המשימות נכשלה : ${error}`);

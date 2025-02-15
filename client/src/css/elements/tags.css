@@ -1,23 +1,97 @@
-body{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    margin: 0;
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
 }
 
-h1{
-    font-family: var(--primary-font);
-    text-align: center;
-    margin: 0;
-    padding: 0;
+h1 {
+  font-family: var(--primary-font);
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+h2 {
+  margin-top: 0;
+  text-decoration: underline;
+  font-family: var(--primary-font);
 }
 
 .form-group label {
-    display: block;
-    direction: rtl;
-    margin-bottom: 15px;
-    font-weight: bold;
-    font-family: var(--primary-font);
-    color: black;
+  display: block;
+  direction: rtl;
+  margin-bottom: 15px;
+  font-weight: bold;
+  font-family: var(--primary-font);
+  color: black;
+}
+
+table {
+  width: 100%;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  text-align: center;
+}
+
+th {
+  background-color: var(--item-bgc-color);
+  font-weight: bold;
+  padding: 10px;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid var(--buffering-border-color);
+}
+
+td[data-type="sum"] {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+td[data-type="sum"].positive {
+  color: var(--create-color);
+}
+
+td[data-type="sum"].negative {
+  color: var(--delete-color);
+}
+
+ul {
+  list-style-type: none;
+  padding: 20px;
+  margin: 20px;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid var(--buffering-border-color);
+}
+
+li span {
+  flex-grow: 1;
+}
+
+li button {
+  background-color: var(--delete-color);
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+li button:hover {
+  background-color: var(--hover-delete-color);
+}
+
+li input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--checkbox-bgc-color);
+  cursor: pointer;
 }

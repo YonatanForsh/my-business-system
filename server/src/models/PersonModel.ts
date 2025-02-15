@@ -31,7 +31,6 @@ const personSchema = new Schema<IPerson>({
     name: {
         type: String,
         required: true,
-        unique: true
     },
     phone: {
         type: String,
