@@ -6,6 +6,7 @@ import productSlice from "./slices/productSlice";
 import shortageSlice from "./slices/shortageSlice";
 import documentSlice from "./slices/documentSlice";
 import customerSlice from "./slices/customerSlice";
+import providerSlice from "./slices/providerSlice";
 
 const store = configureStore({
   reducer: {
@@ -15,7 +16,7 @@ const store = configureStore({
     shortage: shortageSlice.reducer,
     document: documentSlice.reducer,
     customer: customerSlice.reducer,
-    provider: productSlice.reducer
+    provider: providerSlice.reducer
   }
 });
 

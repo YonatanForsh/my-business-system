@@ -12,6 +12,7 @@ export interface DocumentRequest {
 };
 
 export interface DocumentResponse {
+    [key: string]: unknown
     _id: string
     user: string
     type: documentType

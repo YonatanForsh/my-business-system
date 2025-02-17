@@ -6,6 +6,7 @@ import { fetchGetUserCustomers } from "../../redux/fetchs/customerFetch";
 import { fetchGetUserProducts } from "../../redux/fetchs/productFetch";
 import { useCalculateDocumentSum } from "../../hooks/useCalculateDocumentSum";
 import { useCustomerObject } from "../../hooks/useCustomerObject ";
+import { orderStatus } from "../../redux/types/IDocument";
 
 export default function HomePage() {
   const dispatch = useStoreDispatch();
@@ -54,7 +55,15 @@ export default function HomePage() {
                 >
                   {calculateDocumentSum(order)}
                 </td>
-                <td>{order.orderStatus}</td>
+                <td>
+                  <select name="orderStatus" defaultValue={order.orderStatus}>
+                    {Object.values(orderStatus).map((status) => (
+                      <option key={status} value={status}>
+                        {status}
+                      </option>
+                    ))}
+                  </select>
+                </td>
               </tr>
             ))}
           </tbody>
@@ -67,7 +76,7 @@ export default function HomePage() {
             <li key={index}>
               <input type="checkbox" />
               <span>{task.description}</span>
-              <button>מחיקה</button>
+              <p>🗑️</p>
             </li>
           ))}
         </ul>

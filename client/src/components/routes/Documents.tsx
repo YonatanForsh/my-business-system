@@ -1,0 +1,20 @@
+import { useStoreSelector } from "../../redux/store";
+import Table, { TableColumn } from "../universal/Table";
+
+export default function Documents() {
+  const documents = useStoreSelector(
+    (state) => state.document.documents
+  ) as Record<string, unknown>[];
+
+  const columns: TableColumn[] = [
+    { key: "type", title: "סוג מסמך", type: "TEXT" },
+    { key: "number", title: "מספר מסמך", type: "NUMBER" },
+    { key: "sum", title: "סכום", type: "SUM" },
+  ];
+
+  return (
+    <div className="content">
+      <Table columns={columns} data={documents} />
+    </div>
+  );
+}

@@ -1,22 +1,22 @@
-:root{
-    /* צבעים כלליים */
-    --create-color: #28a745;
-    --hover-create-color: darkgreen;
-    --warning-color: #ffc107;
-    --hover-warning-color: #ba8c00;
-    --delete-color: #dc3545;
-    --hover-delete-color: #8b0000;
+:root {
+  /* צבעים כלליים */
+  --create-color: #28a745;
+  --hover-create-color: darkgreen;
+  --warning-color: #ffc107;
+  --hover-warning-color: #ba8c00;
+  --delete-color: #dc3545;
+  --hover-delete-color: #8b0000;
 
-    /* צבעי רקעים */
-    --form-bgc-color: #f9f9f9;
-    --item-bgc-color: #dad8d8;
-    --checkbox-bgc-color: #808080;
+  /* צבעי רקעים */
+  --form-bgc-color: #f9f9f9;
+  --item-bgc-color: #dad8d8;
+  --checkbox-bgc-color: #808080;
 
-    /* צבעי חציצה */
-    --buffering-border-color: #b5b3b3;
-    
-    /* צבעי כפתורים */
-    --form-button-color: #17a2b8;
-    --information-button-color: #17a2b8;
-    --button-text-color: white;
+  /* צבעי חציצה */
+  --buffering-border-color: #b5b3b3;
+
+  /* צבעי כפתורים */
+  --form-button-color: #17a2b8;
+  --sidebar-button-color: #17a2b8;
+  --button-text-color: white;
 }

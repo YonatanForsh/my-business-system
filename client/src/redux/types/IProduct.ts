@@ -8,6 +8,7 @@ export interface ProductRequest {
 };
 
 export interface ProductResponse {
+    [key: string]: unknown;
     _id: string
     user: string
     name: string

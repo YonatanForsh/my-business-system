@@ -4,13 +4,13 @@
   margin: 3px;
   border-radius: 4px;
   color: var(--button-text-color);
-  background-color: var(--information-button-color);
+  background-color: var(--sidebar-button-color);
   font-family: var(--button-font);
 }
 
 .sideBarBtn:hover {
   margin: 5px;
-  box-shadow: 0 0 10px var(--information-button-color);
+  box-shadow: 0 0 10px var(--sidebar-button-color);
   opacity: 0.8;
   text-decoration: underline;
 }
@@ -29,4 +29,34 @@
 .formBtn:hover {
   box-shadow: 0 0 15px var(--form-button-color);
   opacity: 0.9;
+}
+
+.addBtn{
+  height: 35px;
+  width: 80px;
+  border: none;
+  font-family: var(--primary-font);
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 8px;
+  background-color: var(--create-color);
+}
+
+.addBtn:hover {
+  cursor: pointer;
+  background-color: var(--hover-create-color);
+}
+
+.deleteBtn {
+  background-color: var(--delete-color);
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.deleteBtn:hover {
+  background-color: var(--hover-delete-color);
 }

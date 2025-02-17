@@ -6,6 +6,12 @@
     text-align: center
 }
 
+.head-table{
+    display: flex;
+    justify-content:space-between;
+    width: 99%;
+}
+
 .ordersDiv{
     width: 100%;
     margin: 20px;

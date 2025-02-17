@@ -7,6 +7,7 @@ export interface ShortageRequest {
 };
 
 export interface ShortageResponse {
+    [key: string]: unknown
     _id: string
     user: string
     product: string
