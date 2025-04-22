@@ -11,5 +11,5 @@ export default function Percurments() {
         { key: "transactions[0].balance", title: "סכום", type: "SUM" },
       ];
 
-  return <Table columns={columns} data={percurments} />;
+  return <Table type='DOCUMENT' columns={columns} data={percurments} />;
 }

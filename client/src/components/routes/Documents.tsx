@@ -14,7 +14,7 @@ export default function Documents() {
 
   return (
     <div className="content">
-      <Table columns={columns} data={documents} />
+      <Table type="DOCUMENT" columns={columns} data={documents} />
     </div>
   );
 }

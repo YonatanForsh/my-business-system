@@ -13,5 +13,5 @@ export default function Stock() {
     { key: "provider", title: "ספק", type: "TEXT" },
   ];
 
-  return <Table columns={columns} data={products} />;
+  return <Table type="PRODUCT" columns={columns} data={products} />;
 }

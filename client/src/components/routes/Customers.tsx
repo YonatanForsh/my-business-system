@@ -10,5 +10,5 @@ export default function Customers() {
     { key: "transactions[0].balance", title: "יתרה", type: "SUM" },
   ];
 
-  return <Table columns={columns} data={customers} />;
+  return <Table type="CUSTOMER" columns={columns} data={customers} />;
 }

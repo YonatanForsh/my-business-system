@@ -12,5 +12,5 @@ export default function Providers() {
     { key: "transactions[0].balance", title: "יתרה", type: "SUM" },
   ];
 
-  return <Table columns={columns} data={providers} />;
+  return <Table type="PROVIDER" columns={columns} data={providers} />;
 }

@@ -1,3 +1,5 @@
+import AddButton from "./AddButton";
+
 export interface TableColumn {
   key: string;
   title: string;
@@ -5,6 +7,7 @@ export interface TableColumn {
 }
 
 interface TableData<T> {
+  type: string;
   columns: TableColumn[];
   data: T[];
   onEdit?: (item: T) => void;
@@ -18,7 +21,7 @@ export default function Table<T extends Record<string, unknown>>(
     <div className="main-table">
       <div className="head-table">
         <input type="text" placeholder="חיפוש..." />
-        <button className="addBtn">הוספה</button>
+        <AddButton type={tableData.type} />
       </div>
       <table>
         <thead>
