@@ -17,3 +17,11 @@ export interface ProductResponse {
     provider?: string
     note?: string
 };
+
+export interface ProductForm {
+    name: string
+    count: number
+    price: number
+    provider?: string
+    note?: string
+};

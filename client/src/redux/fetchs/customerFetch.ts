@@ -10,7 +10,7 @@ export const fetchAddCustomer = createAsyncThunk<CustomerResponse, CustomerReque
       const answer = await fetch(`${BASE_URL}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(customer),
+        body: JSON.stringify({ ...customer, role: "customer" }),
       });
       if (answer.status != 201) {
         thunkApi.rejectWithValue("הוספת לקוח נכשלה");
@@ -71,7 +71,7 @@ export const fetchDeleteCustomer = createAsyncThunk<CustomerResponse, string>(
         headers: { "Content-Type": "application/json" },
       });
       if (answer.status != 200) {
-        thunkApi.rejectWithValue("מחיקת לקוח נכשלה");
+        return thunkApi.rejectWithValue("מחיקת לקוח נכשלה");
       }
       return await answer.json();
     } catch (error) {

@@ -1,16 +1,18 @@
-import { useStoreSelector } from "../../redux/store";
-import Table, { TableColumn } from "../universal/Table";
+import { useStoreDispatch, useStoreSelector } from "../../redux/store";
+import DataTable from "../universal/GenericTable";
+import { ProviderRequest, ProviderResponse } from "../../redux/types/IProvider";
+import { fetchAddProvider, fetchDeleteProvider } from "../../redux/fetchs/providerFetch";
+import { generateColumns } from "../../utils/tableUtils";
 
 export default function Providers() {
-  const providers = useStoreSelector(
-    (state) => state.provider.providers
-  ) as Record<string, unknown>[];
 
-  const columns: TableColumn[] = [
-    { key: "name", title: "שם  ספק", type: "TEXT" },
-    { key: "phone", title: "טלפון", type: "PHONE" },
-    { key: "transactions[0].balance", title: "יתרה", type: "SUM" },
-  ];
+  const dispatch = useStoreDispatch();
+  const providers = useStoreSelector((state) => state.provider.providers);
 
-  return <Table type="PROVIDER" columns={columns} data={providers} />;
+  return (
+    <>
+      <h2>ספקים</h2>
+      <DataTable<ProviderResponse, ProviderRequest> data={providers} columns={generateColumns(providers)} onSave={(provider) => dispatch(fetchAddProvider(provider))} onDelete={(id) => dispatch(fetchDeleteProvider(id))}></DataTable>
+    </>
+  );
 }

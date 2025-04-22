@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import logo from '../../assets/logo.png';
 
 export default function SideBar() {
   const pages = [
@@ -14,6 +15,7 @@ export default function SideBar() {
   const navigate = useNavigate();
   return (
     <div className="sideBar">
+      <img src={logo} alt="logo" className="logo" />
       {pages.map((page, index) => (
         <button
           className="sideBarBtn"

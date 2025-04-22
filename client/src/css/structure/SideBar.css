@@ -1,9 +1,26 @@
 .sideBar{
     display: flex;
+    align-items: center;
     flex-direction: column;
     width: 15%;
-    padding: 20px;
+    padding: 0 20px;
     margin-bottom: 20px;
-    margin-top: 15px;
-    border-left: 3px solid var(--buffering-border-color);
+}
+
+.logo {
+    width: 60%;
+    height: auto;
+    margin: 5px 0 20px 0;
+    border-radius: 8px;
+}
+  
+.sideBarBtn {
+    display: inline-block;
+    width: 100%;
+    height: 35px;
+    margin: 3px;
+    border-radius: 4px;
+    color: var(--button-text-color);
+    background-color: var(--sidebar-button-color);
+    font-family: var(--button-font);
 }

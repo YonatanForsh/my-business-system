@@ -1,27 +1,27 @@
-.homePage{
-    display: flex;
-    direction: rtl;
-    justify-content: space-evenly;
-    width: 100%;
-    text-align: center
+.homePage {
+  display: flex;
+  direction: rtl;
+  justify-content: space-evenly;
+  width: 100%;
+  text-align: center;
 }
 
-.head-table{
-    display: flex;
-    justify-content:space-between;
-    width: 99%;
+.head-table {
+  display: flex;
+  justify-content: space-between;
+  width: 99%;
 }
 
-.ordersDiv{
-    width: 100%;
-    margin: 20px;
-    padding-left: 20px;
-    text-align: center;
-    box-shadow: inset 3px 0 0 var(--buffering-border-color);
+.ordersDiv {
+  width: 100%;
+  padding-left: 20px;
+  padding-right: 10px;
+  text-align: center;
+  box-shadow: inset 3px 0 0 var(--buffering-border-color);
 }
 
-.tasksDiv{
-    width: 100%;
-    margin: 20px;
-    text-align: center;
+.tasksDiv {
+  width: 100%;
+  margin: 20px;
+  text-align: center;
 }

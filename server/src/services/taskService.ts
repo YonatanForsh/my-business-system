@@ -32,8 +32,7 @@ const updateTask = async (taskId: string, task: taskDTO) => {
 
 const deleteTask = async (taskId: string) => {
   try {
-    const task = await TaskModel.findByIdAndDelete(taskId);
-    return task;
+    return await TaskModel.findByIdAndDelete(taskId);
   } catch (error) {
     throw new Error(`אירעה שגיאה בעת מחיקת המטלה: ${error.message}`);
   }

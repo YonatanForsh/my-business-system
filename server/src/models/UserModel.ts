@@ -2,6 +2,7 @@ import mongoose, { ObjectId, Schema } from "mongoose"
 
 export interface IUser extends Document{
     name: string
+    businessName: string
     password: string
     phone: string
     email: string
@@ -15,6 +16,10 @@ const userSchema = new Schema<IUser>({
         unique: true,
         required: true,
         minlength: 5
+    },
+    businessName: {
+        type: String,
+        required: true
     },
     password: {
         type: String,

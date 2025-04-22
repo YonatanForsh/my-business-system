@@ -1,7 +1,6 @@
 import { ITransaction } from "./ICustomer"
 
 export interface ProviderRequest {
-    _id: string
     user: string
     role: string
     name: string
@@ -19,6 +18,15 @@ export interface ProviderResponse {
     name: string
     phone: string
     email?: string
+    balance: number
     note?: string
     transactions: ITransaction []
 };
+
+
+export interface ProviderForm {
+    name: string
+    phone: string
+    email?: string
+    note?: string
+}

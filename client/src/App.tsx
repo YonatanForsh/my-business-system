@@ -15,7 +15,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <h1 className="title">{user?.name} שלום</h1>
+      <h1 className="title">!שלום, {user?.businessName}</h1>
       <div className="mainDiv">
         <div className="content">
           <Outlet />

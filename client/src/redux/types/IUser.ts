@@ -1,5 +1,6 @@
 export interface UserRequest {
     name: string
+    businessName: string
     password: string
     phone: string
     email: string
@@ -10,6 +11,7 @@ export interface UserRequest {
 export interface UserResponse {
     _id: string
     name: string
+    businessName: string
     phone: string
     email: string
     logo?: string

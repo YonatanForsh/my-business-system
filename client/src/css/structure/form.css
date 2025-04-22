@@ -9,10 +9,20 @@
   background-color: var(--form-bgc-color);
 }
 
+.form-group label {
+  display: block;
+  direction: rtl;
+  margin-bottom: 15px;
+  font-weight: bold;
+  font-family: var(--primary-font);
+  color: black;
+}
+
 .form-group {
   margin-bottom: 20px;
 }
 
-.add-popap{
-  
+.add-popup{
+  margin: 40px;
+  z-index: 1000;
 }

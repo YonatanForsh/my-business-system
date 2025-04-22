@@ -19,4 +19,5 @@
   --form-button-color: #17a2b8;
   --sidebar-button-color: #17a2b8;
   --button-text-color: white;
+  --garbage-icon-color: invert(16%) sepia(94%) saturate(7469%) hue-rotate(0deg) brightness(97%) contrast(108%);
 }

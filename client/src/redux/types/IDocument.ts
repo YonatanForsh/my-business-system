@@ -1,5 +1,4 @@
 export interface DocumentRequest {
-    _id: string
     user: string
     type: documentType
     number: number
@@ -21,6 +20,7 @@ export interface DocumentResponse {
     person: string
     documentStatus: documentStatus
     orderStatus: orderStatus
+    sum: number
     productList: IDocumentProduct []
     note?: string
 };

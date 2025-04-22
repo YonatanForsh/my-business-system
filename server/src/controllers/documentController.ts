@@ -37,6 +37,15 @@ export const updateDocument = async(req: Request, res: Response) => {
     }
 };
 
+export const changeDocumentStatus = async(req: Request, res: Response) => {
+    try {
+        const document = await documentService.changeDocumentStatus(req.params.documentId, req.body.status);
+        res.status(200).json(document);
+    } catch (error) {
+        res.status(500).json({ message: `אירעה שגיאה בעת עדכון המסמך: ${error.message}` });
+    }
+};
+
 export const deleteDocument = async(req: Request, res: Response) => {
     try {
         const document = await documentService.deleteDocument(req.params.documentId);

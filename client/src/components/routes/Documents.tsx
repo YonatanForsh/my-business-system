@@ -1,5 +1,6 @@
 import { useStoreSelector } from "../../redux/store";
-import Table, { TableColumn } from "../universal/Table";
+import { TableColumn } from "../popups/tableColumns";
+import Table from "../universal/Table";
 
 export default function Documents() {
   const documents = useStoreSelector(
@@ -11,10 +12,11 @@ export default function Documents() {
     { key: "number", title: "מספר מסמך", type: "NUMBER" },
     { key: "sum", title: "סכום", type: "SUM" },
   ];
-
+  
   return (
-    <div className="content">
+    <>
+      <h2>מסמכים</h2>
       <Table type="DOCUMENT" columns={columns} data={documents} />
-    </div>
+    </>
   );
 }

@@ -77,7 +77,7 @@ export const fetchDeleteTask = createAsyncThunk<TaskResponse, string>("task/dele
             )
             if (answer.status != 200) {
                 thunkApi.rejectWithValue('מחיקת המשימה נכשלה');
-            } 
+            }
             return await answer.json();
         } catch (error) {
             thunkApi.rejectWithValue(`מחיקת המשימה נכשלה : ${error}`);

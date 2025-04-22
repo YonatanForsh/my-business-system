@@ -1,6 +1,12 @@
 import { createSlice, ActionReducerMapBuilder } from "@reduxjs/toolkit";
 import { DataStatus, documentState } from "../types/statesTypes";
-import { fetchAddDocument, fetchDeleteDocument, fetchGetUserDocuments, fetchUpdateDocument } from "../fetchs/documentFetch";
+import {
+  fetchAddDocument,
+  fetchChangeDocumentStatus,
+  fetchDeleteDocument,
+  fetchGetUserDocuments,
+  fetchUpdateDocument,
+} from "../fetchs/documentFetch";
 import { DocumentResponse } from "../types/IDocument";
 
 const initialDocumentState: documentState = {
@@ -33,13 +39,18 @@ const documentSlice = createSlice({
       .addCase(fetchUpdateDocument.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;
         state.error = null;
-        const index =
-          state.documents?.findIndex(
-            (document) => document._id === action.payload._id
-          ) || -1;
-        if (index !== -1 && state.documents) {
-          state.documents[index] = action.payload;
-        }
+        if (!state.documents) return;
+        state.documents = state.documents.map((doc) =>
+          doc._id === action.payload._id ? action.payload : doc
+        );
+      })
+      .addCase(fetchChangeDocumentStatus.fulfilled, (state, action) => {
+        state.status = DataStatus.SUCCESS;
+        state.error = null;
+        if (!state.documents) return;
+        state.documents = state.documents.map((doc) =>
+          doc._id === action.payload._id ? action.payload : doc
+        );
       })
       .addCase(fetchDeleteDocument.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;

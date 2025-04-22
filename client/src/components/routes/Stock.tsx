@@ -1,17 +1,18 @@
-import { useStoreSelector } from "../../redux/store";
-import { TableColumn } from "../universal/Table";
-import Table from "../universal/Table";
+import { useStoreDispatch, useStoreSelector } from "../../redux/store";
+import { ProductRequest, ProductResponse } from "../../redux/types/IProduct";
+import DataTable from "../universal/GenericTable";
+import { fetchAddProduct, fetchDeleteProduct } from "../../redux/fetchs/productFetch";
+import { generateColumns } from "../../utils/tableUtils";
 
 export default function Stock() {
-  const products = useStoreSelector(
-    (state) => state.product.products
-  ) as Record<string, unknown>[];
-  const columns: TableColumn[] = [
-    { key: "name", title: "שם המוצר", type: "TEXT" },
-    { key: "count", title: "כמות במלאי", type: "NUMBER" },
-    { key: "price", title: "מחיר", type: "SUM" },
-    { key: "provider", title: "ספק", type: "TEXT" },
-  ];
 
-  return <Table type="PRODUCT" columns={columns} data={products} />;
+  const dispatch = useStoreDispatch();
+  const products = useStoreSelector((state) => state.product.products)
+
+  return (
+    <>
+      <h2>מלאי</h2>
+      <DataTable<ProductResponse, ProductRequest> data={products} columns={generateColumns(products)} onSave={(product) => dispatch(fetchAddProduct(product))} onDelete={(id) => dispatch(fetchDeleteProduct(id))}></DataTable>
+    </>
+  );
 }

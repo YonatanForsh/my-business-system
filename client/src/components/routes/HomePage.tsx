@@ -1,24 +1,37 @@
 import { useEffect } from "react";
-import { useStoreDispatch, useStoreSelector } from "../../redux/store";
-import { fetchGetUserTasks } from "../../redux/fetchs/taskFetch";
-import { fetchGetUserDocuments } from "../../redux/fetchs/documentFetch";
 import { fetchGetUserCustomers } from "../../redux/fetchs/customerFetch";
+import {
+  fetchChangeDocumentStatus,
+  fetchGetUserDocuments,
+} from "../../redux/fetchs/documentFetch";
 import { fetchGetUserProducts } from "../../redux/fetchs/productFetch";
-import { useCalculateDocumentSum } from "../../hooks/useCalculateDocumentSum";
-import { useCustomerObject } from "../../hooks/useCustomerObject ";
+import { fetchGetUserProviders } from "../../redux/fetchs/providerFetch";
+import {
+  fetchAddTask,
+  fetchDeleteTask,
+  fetchGetUserTasks,
+  fetchUpdateTask,
+} from "../../redux/fetchs/taskFetch";
+import { useStoreDispatch, useStoreSelector } from "../../redux/store";
 import { orderStatus } from "../../redux/types/IDocument";
+import { TaskRequest } from "../../redux/types/ITask";
 
 export default function HomePage() {
   const dispatch = useStoreDispatch();
-  const calculateDocumentSum = useCalculateDocumentSum();
-  const getCustomerObject = useCustomerObject();
   const user = useStoreSelector((state) => state.user.user);
-  const customers = useStoreSelector((state) => state.customer.customers);
   const tasks = useStoreSelector((state) => state.task.tasks);
+  const customers = useStoreSelector((state) => state.customer.customers);
   const documents = useStoreSelector((state) => state.document.documents);
   const orders = documents.filter(
     (document) => document.type === "הזמנה" && document.orderStatus !== "סופק"
   );
+
+  const addTask = async () => {
+    if (user?._id){
+      const newTask: TaskRequest = {user: user._id, description: " ", isCompleted: false}
+      dispatch(fetchAddTask(newTask));
+    }
+  }
 
   useEffect(() => {
     if (user?._id && tasks.length === 0) {
@@ -26,6 +39,7 @@ export default function HomePage() {
       dispatch(fetchGetUserDocuments(user._id));
       dispatch(fetchGetUserCustomers(user._id));
       dispatch(fetchGetUserProducts(user._id));
+      dispatch(fetchGetUserProviders(user._id));
     }
   }, [user, tasks.length, customers.length, dispatch]);
 
@@ -46,17 +60,24 @@ export default function HomePage() {
             {orders.map((order, index) => (
               <tr key={index}>
                 <td>{order.number}</td>
-                <td>{getCustomerObject(order.person)?.name}</td>
-                <td
-                  data-type="sum"
-                  className={
-                    calculateDocumentSum(order) >= 0 ? "positive" : "negative"
-                  }
-                >
-                  {calculateDocumentSum(order)}
+                <td>{order.person}</td>
+                <td data-type="sum" className="positive">
+                  {order.sum}
                 </td>
                 <td>
-                  <select name="orderStatus" defaultValue={order.orderStatus}>
+                  <select
+                    name="orderStatus"
+                    defaultValue={order.orderStatus}
+                    onChange={async (e) => {
+                      const { _id } = order;
+                      await dispatch(
+                        fetchChangeDocumentStatus({
+                          documentId: _id,
+                          status: e.target.value,
+                        })
+                      );
+                    }}
+                  >
                     {Object.values(orderStatus).map((status) => (
                       <option key={status} value={status}>
                         {status}
@@ -72,14 +93,34 @@ export default function HomePage() {
       <div className="tasksDiv">
         <h2>משימות</h2>
         <ul>
-          {tasks.map((task, index) => (
-            <li key={index}>
-              <input type="checkbox" />
-              <span>{task.description}</span>
-              <p>🗑️</p>
+          {tasks.map((task) => (
+            <li key={task._id}>
+              <input
+                type="checkbox"
+                checked={task.isCompleted}
+                onChange={(e) => {
+                  const target = e.target as HTMLInputElement;
+                  const { _id, ...taskWithoutId } = task;
+                  dispatch(
+                    fetchUpdateTask({
+                      taskId: _id,
+                      task: { ...taskWithoutId, isCompleted: target.checked },
+                    })
+                  );
+                }}
+              />
+              <input
+          type="text"
+          defaultValue={task.description}
+          onBlur={(e) => {
+            dispatch(fetchUpdateTask({ taskId: task._id, task: { ...task, description: e.target.value } }));
+          }}
+        />
+              <p className="garbage-icon-button" onClick={() => dispatch(fetchDeleteTask(task._id))}>🗑️</p>
             </li>
           ))}
         </ul>
+        <button className="list-button" onClick={addTask}>+</button>
       </div>
     </div>
   );

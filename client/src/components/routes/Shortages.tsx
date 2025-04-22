@@ -1,6 +1,5 @@
-import React from "react";
 import { useStoreSelector } from "../../redux/store";
-import Table, { TableColumn } from "../universal/Table";
+import { TableColumn } from "../universal/Table";
 
 export default function Shortages() {
   const shortages = useStoreSelector(
@@ -12,8 +11,9 @@ export default function Shortages() {
     { key: "number", title: "מספר מסמך", type: "NUMBER" },
     { key: "sum", title: "סכום", type: "SUM" },
   ];
+
   return (
-    <div className="tasksDiv">
+    <>
     <h2>חוסרים</h2>
     <ul>
       {shortages.map((shortage, index) => (
@@ -24,6 +24,6 @@ export default function Shortages() {
         </li>
       ))}
     </ul>
-  </div>
+  </>
   )
 }

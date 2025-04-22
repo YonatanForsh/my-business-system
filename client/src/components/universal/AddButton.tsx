@@ -1,25 +1,30 @@
 import { useState } from "react";
-import AddComponent from "../popups/AddComponent";
-import { formFields } from "../popups/fileds";
+import { Field } from "../popups/popupFileds";
+import AddComponent from "../popups/AddPopup";
 
 interface AddButtonProps {
-  type: keyof typeof formFields;
+  objType: string
+  fields: Field []
 }
 
-export default function AddButton({ type }: AddButtonProps) {
+export default function AddButton({ objType, fields }: AddButtonProps) {
   const [showForm, setShowForm] = useState(false);
-
-  const handleSubmit = (data: Record<string, string | number>) => {
-    console.log("נשמר בהצלחה!", data);
-    setShowForm(false);
-  };
 
   return (
     <div>
       <button className="addBtn" onClick={() => setShowForm(true)}>
         הוספה
       </button>
-      {showForm && <AddComponent type={type} onSubmit={handleSubmit} />}
+      {showForm && (
+        <div className="background-popup" onClick={() => setShowForm(false)}>
+          <div className="add-popup" onClick={(e) => e.stopPropagation()}>
+            <button className="close-btn" onClick={() => setShowForm(false)}>
+              ❌
+            </button>
+            <AddComponent objType={objType} fields={fields} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -87,6 +87,7 @@ export const fetchResetStock = createAsyncThunk<string, string>("product/resetst
 
 export const fetchDeleteProduct = createAsyncThunk<ProductResponse, string>("product/delete",
     async (productId: string, thunkApi) => {
+        console.log(productId);
         try {
             const answer = await fetch(
                 `${BASE_URL}/${productId}`,

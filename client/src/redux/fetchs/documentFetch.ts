@@ -85,6 +85,27 @@ export const fetchUpdateDocument = createAsyncThunk<DocumentResponse, { document
     }
 );
 
+export const fetchChangeDocumentStatus = createAsyncThunk<DocumentResponse, {documentId: string, status: string}>("document/changeStatus",
+    async (documentDetails: {documentId: string, status: string}, thunkApi) => {
+        try {
+            const answer = await fetch(
+                `${BASE_URL}/${documentDetails.documentId}`,
+                {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ status: documentDetails.status })
+                }
+            )
+            if (answer.status != 200) {
+                return thunkApi.rejectWithValue('עדכון מסמך נכשל');
+            }
+            return await answer.json();
+        } catch (error) {
+            return thunkApi.rejectWithValue(`עדכון מסמך נכשל : ${error}`);
+        }
+    }
+);
+
 export const fetchDeleteDocument = createAsyncThunk<DocumentResponse, string>("document/delete",
     async (documentId: string, thunkApi) => {
         try {
@@ -97,7 +118,7 @@ export const fetchDeleteDocument = createAsyncThunk<DocumentResponse, string>("d
             )
             if (answer.status != 200) {
                 thunkApi.rejectWithValue('מחיקת מסמך נכשלה');
-            } 
+            }
             return await answer.json();
         } catch (error) {
             thunkApi.rejectWithValue(`מחיקת מסמך נכשלה : ${error}`);

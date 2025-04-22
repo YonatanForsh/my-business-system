@@ -16,50 +16,7 @@ h1 {
 h2 {
   margin-top: 0;
   text-decoration: underline;
-  font-family: var(--primary-font);
-}
-
-.form-group label {
-  display: block;
-  direction: rtl;
-  margin-bottom: 15px;
-  font-weight: bold;
-  font-family: var(--primary-font);
-  color: black;
-}
-
-table {
-  width: 100%;
-  margin-top: 15px;
-  font-family: var(--primary-font);
-  font-size: 16px;
-  text-align: center;
-}
-
-th {
-  background-color: var(--sidebar-button-color);
-  color: white;
-  border: 1px solid black;
-  font-weight: bold;
-  padding: 10px;
-}
-
-td {
-  padding: 10px;
-  border-bottom: 1px solid var(--buffering-border-color);
-}
-
-td[data-type="sum"] {
-  font-size: 18px;
-  font-weight: bold;
-}
-
-td[data-type="sum"].positive {
-  color: var(--create-color);
-}
-
-td[data-type="sum"].negative {
-  color: var(--delete-color);
+  font-family: var(--button-font);
 }
 
 ul {
@@ -69,6 +26,7 @@ ul {
 
 li {
   display: flex;
+  justify-content: space-between;
   align-items: center;
   padding: 10px;
   border-bottom: 1px solid var(--buffering-border-color);
@@ -87,11 +45,13 @@ li input[type="checkbox"] {
 
 input[type="text"] {
   display: inline-block;
+  width: 80%;
+  max-width: 450px;
   height: 30px;
   padding-right: 10px;
   border-radius: 10px;
   font-family: var(--primary-font);
-  font-size: 20px;
+  font-size: 15px;
   border: 1px solid var(--sidebar-button-color);
 }
 
@@ -101,7 +61,7 @@ input[type="text"]:focus {
 }
 
 select {
-  width: 80%;
+  width: 100%;
   padding: 8px 12px;
   font-size: 16px;
   border: 1px solid #ccc;
@@ -125,4 +85,11 @@ option {
 
 option:hover {
   background-color: #e0e0e0;
+}
+
+textarea{
+  width: 100%;
+  max-width: 100%;
+  min-width: 100%;
+  border-radius: 5px;
 }

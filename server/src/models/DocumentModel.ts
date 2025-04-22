@@ -13,7 +13,7 @@ export interface IDocument extends Document {
 };
 
 export interface IDocumentProduct {
-    productId: ObjectId | string
+    product: ObjectId | string
     count: number
     isReady: boolean | number
 };

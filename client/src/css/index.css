@@ -3,9 +3,49 @@
 
 @import "./elements/button.css";
 @import "./elements/tags.css";
-@import "./elements/input.css";
+@import "./elements/form.css";
+@import "./elements/table.css";
 
 @import "./structure/form.css";
 @import "./structure/App.css";
+@import "./structure/popup.css";
 @import "./structure/SideBar.css";
 @import "./structure/HomePage.css";
+
+
+  
+  .input-group {
+    margin-bottom: 15px;
+  }
+  
+  .input-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  
+  .input-group input,
+  .input-group select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  
+  .input-group input.error,
+  .input-group select.error {
+    border-color: red;
+  }
+  
+  .error-msg {
+    color: red;
+    font-size: 0.8em;
+    margin-bottom: 5px;
+  }
+  
+  /* .popup-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+   */
