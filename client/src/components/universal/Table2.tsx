@@ -1,10 +1,7 @@
 import { AsyncThunkAction } from "@reduxjs/toolkit";
-import {
-  useStoreDispatch,
-  useStoreSelector,
-} from "../../redux/store";
+import { useStoreDispatch, useStoreSelector } from "../../redux/store";
 import { useEffect, useState } from "react";
-import AddButton from "./AddButton";
+import AddButton from "../table/AddItemButton";
 import { Field, fieldsMap } from "../popups/popupFileds";
 import { deleteActionsMap } from "../popups/actionsMap";
 
@@ -29,12 +26,11 @@ export default function Table2<
 
   if (!state || !state.data) return <div>Loading...</div>;
 
-
   const columns = Object.keys(data[0] || {}).filter(
     (key) =>
       !["_id", "user", "role", "note", "__v", "transactions"].includes(key)
   );
-  
+
   const fields: Field[] = fieldsMap[stateName];
 
   const filteredData = searchTerm
@@ -69,7 +65,7 @@ export default function Table2<
           value={searchTerm}
           onChange={handleSearch}
         />
-        <AddButton objType={stateName} fields={fields}/>
+        <AddButton objType={stateName} fields={fields} />
       </div>
       <table>
         <thead>

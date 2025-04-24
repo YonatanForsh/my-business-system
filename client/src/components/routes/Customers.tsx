@@ -1,17 +1,25 @@
-import { fetchAddCustomer, fetchDeleteCustomer } from "../../redux/fetchs/customerFetch";
+import {
+  fetchAddCustomer,
+  fetchDeleteCustomer,
+} from "../../redux/fetchs/customerFetch";
 import { useStoreDispatch, useStoreSelector } from "../../redux/store";
 import { CustomerRequest, CustomerResponse } from "../../redux/types/ICustomer";
 import { generateColumns } from "../../utils/tableUtils";
-import DataTable from "../universal/GenericTable";
+import DataTable from "../table/GenericTable";
 
 export default function Customers() {
   const dispatch = useStoreDispatch();
-  const customers = useStoreSelector((state) => state.customer.customers)
+  const customers = useStoreSelector((state) => state.customer.customers);
 
   return (
     <>
       <h2>לקוחות</h2>
-      <DataTable<CustomerResponse, CustomerRequest> data={customers} columns={generateColumns(customers)} onSave={(customer) => dispatch(fetchAddCustomer(customer))} onDelete={(id) => dispatch(fetchDeleteCustomer(id))}></DataTable>
+      <DataTable<CustomerResponse, CustomerRequest>
+        data={customers}
+        columns={generateColumns(customers)}
+        onSave={(customer) => dispatch(fetchAddCustomer(customer))}
+        onDelete={(id) => dispatch(fetchDeleteCustomer(id))}
+      ></DataTable>
     </>
   );
 }

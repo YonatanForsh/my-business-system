@@ -120,7 +120,7 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
-        <button className="list-button" onClick={addTask}>+</button>
+        <button className="addBtn" onClick={addTask}>+</button>
       </div>
     </div>
   );

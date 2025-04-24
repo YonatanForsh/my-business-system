@@ -3,6 +3,9 @@ import { useReactTable, getCoreRowModel } from "@tanstack/react-table";
 import { useStoreSelector } from "../../redux/store";
 import { ProductResponse } from "../../redux/types/IProduct";
 import { ColumnForTable } from "../../utils/tableUtils";
+import { SearchBar } from "./SearchBar";
+import { AddItemPopup } from "./AddItemPopup";
+import AddItemButton from "./AddItemButton";
 
 interface DataTableProps<T, C> {
   data: T[];
@@ -11,8 +14,12 @@ interface DataTableProps<T, C> {
   onDelete: (id: string) => void;
 }
 
-export const DataTable = <T, C>({ data, columns, onSave, onDelete }: DataTableProps<T, C>) => {
-
+export const DataTable = <T, C>({
+  data,
+  columns,
+  onSave,
+  onDelete,
+}: DataTableProps<T, C>) => {
   const [filter, setFilter] = useState("");
   const [showPopup, setShowPopup] = useState(false);
   const [newItem, setNewItem] = useState<Partial<T>>({});
@@ -36,39 +43,41 @@ export const DataTable = <T, C>({ data, columns, onSave, onDelete }: DataTablePr
 
   const { getHeaderGroups, getRowModel } = tableInstance;
 
-  const validate = () => {
-    const newErrors: { [key: string]: string } = {};
-    columns.forEach((col) => {
-      const key = col.accessorKey as string;
-      if (!key || key === "note") return;
-      const value = newItem[key as keyof T];
-      if (!value || value === "") {
-        newErrors[key] = "שדה חובה";
-      }
-    });
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+  // const validate = () => {
+  //   const newErrors: { [key: string]: string } = {};
+  //   columns.forEach((col) => {
+  //     const key = col.accessorKey as string;
+  //     if (!key || key === "note") return;
+  //     const value = newItem[key as keyof T];
+  //     if (!value || value === "") {
+  //       newErrors[key] = "שדה חובה";
+  //     }
+  //   });
+  //   setErrors(newErrors);
+  //   return Object.keys(newErrors).length === 0;
+  // };
 
-  const handleSave = () => {
-    if (validate()) {
-      onSave({ ...newItem, user } as C);
-      setShowPopup(false);
-      setNewItem({});
-      setErrors({});
-    }
-  };
+  // const handleSave = () => {
+  //   if (validate()) {
+  //     onSave({ ...newItem, user } as C);
+  //     setShowPopup(false);
+  //     setNewItem({});
+  //     setErrors({});
+  //   }
+  // };
 
   return (
     <div className="datatable-container">
       <div className="datatable-header">
-        <input
+        <SearchBar filter={filter} setFilter={setFilter} />
+        {/* <input
           type="text"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
           placeholder="הקלד שם לחיפוש..."
-        />
-        <button onClick={() => setShowPopup(true)}>➕ הוסף רשומה</button>
+        /> */}
+        <AddItemButton setShowPopup={setShowPopup} />
+        {/* <button onClick={() => setShowPopup(true)}>➕ הוסף רשומה</button> */}
       </div>
       <table>
         <thead>
@@ -92,7 +101,9 @@ export const DataTable = <T, C>({ data, columns, onSave, onDelete }: DataTablePr
               <td>
                 <button
                   className="garbage-icon-button"
-                  onClick={() => onDelete((row.original as ProductResponse)._id)}
+                  onClick={() =>
+                    onDelete((row.original as ProductResponse)._id)
+                  }
                 >
                   🗑️
                 </button>
@@ -105,7 +116,12 @@ export const DataTable = <T, C>({ data, columns, onSave, onDelete }: DataTablePr
       <div className={`popup-slide ${showPopup ? "show" : ""}`}>
         <div className="popup-content" onClick={(e) => e.stopPropagation()}>
           <h3>הוסף רשומה</h3>
-          {columns.map((col) => {
+          <AddItemPopup
+            columns={columns}
+            onSave={onSave}
+            onClose={() => setShowPopup(false)}
+          />
+          {/* {columns.map((col) => {
             const accessorKey = col.accessorKey as keyof T;
             if (!accessorKey) return null;
             const key = String(accessorKey);
@@ -171,7 +187,7 @@ export const DataTable = <T, C>({ data, columns, onSave, onDelete }: DataTablePr
           <div className="popup-actions">
             <button onClick={handleSave}>✔️ שמירה</button>
             <button onClick={() => setShowPopup(false)}>❌ ביטול</button>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>
