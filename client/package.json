@@ -12,6 +12,7 @@
   "dependencies": {
     "@mui/material": "^6.4.7",
     "@mui/x-data-grid": "^7.27.3",
+    "@react-pdf/renderer": "^4.3.0",
     "@reduxjs/toolkit": "^2.5.1",
     "@tanstack/react-table": "^8.21.2",
     "material-react-table": "^3.2.1",
@@ -23,6 +24,7 @@
     "react-table": "^7.8.0"
   },
   "devDependencies": {
+    "@ag-media/react-pdf-table": "^2.0.2",
     "@eslint/js": "^9.17.0",
     "@types/react": "^18.3.17",
     "@types/react-dom": "^18.3.5",
