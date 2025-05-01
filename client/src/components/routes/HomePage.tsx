@@ -43,6 +43,8 @@ export default function HomePage() {
     }
   }, [user, tasks.length, customers.length, dispatch]);
 
+  console.log("orders", orders, "tasks", tasks, "customers", customers, "documents", documents, "user", user);
+  
   return (
     <div className="homePage">
       <div className="ordersDiv">

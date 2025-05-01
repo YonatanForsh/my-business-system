@@ -37,6 +37,9 @@ const userLogin = async (user: loginDTO) => {
     await comparePasswords(user.password, userFromDB.password);
     const payload = {
       id: userFromDB._id,
+      companyName: userFromDB.companyName,
+      companyNumber: userFromDB.companyNumber,
+      address: userFromDB.address,
       phone: userFromDB.phone,
       email: userFromDB.email,
       logo: userFromDB.logo,
