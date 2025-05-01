@@ -1,15 +1,15 @@
 import { createBrowserRouter } from "react-router-dom";
 import App from "./App";
-import Login from "./components/auth/Login";
-import Register from "./components/auth/Register";
-import Customers from "./components/routes/Customers";
-import Documents from "./components/routes/Documents";
-import HomePage from "./components/routes/HomePage";
-import Percurment from "./components/routes/Percurment";
-import Providers from "./components/routes/Providers";
-import Settings from "./components/routes/Settings";
-import Shortages from "./components/routes/Shortages";
-import Stock from "./components/routes/Stock";
+import Login from "../auth/Login";
+import Register from "../auth/Register";
+import Customers from "../routes/Customers";
+import Documents from "../routes/Documents";
+import HomePage from "../routes/HomePage";
+import Percurment from "../routes/Percurment";
+import Providers from "../routes/Providers";
+import Settings from "../routes/Settings";
+import Shortages from "../routes/Shortages";
+import Stock from "../routes/Stock";
 
 const routes = createBrowserRouter([
   {

@@ -1,17 +1,17 @@
 import { Outlet, useNavigate } from "react-router-dom";
-import SideBar from "./components/universal/SideBar";
+import SideBar from "./SideBar";
 import { useEffect } from "react";
-import { useStoreSelector } from "./redux/store";
+import { useStoreSelector } from "../../redux/store";
 
 export default function App() {
   const user = useStoreSelector((state) => state.user.user);
   const navigate = useNavigate();
-  
+
   useEffect(() => {
     if (user == null) {
-      navigate("/login")
+      navigate("/login");
     }
-  })
+  });
 
   return (
     <div className="app">
@@ -23,5 +23,5 @@ export default function App() {
         <SideBar />
       </div>
     </div>
-  )
+  );
 }
