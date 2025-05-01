@@ -11,7 +11,9 @@ export interface UserRequest {
 export interface UserResponse {
     _id: string
     name: string
-    businessName: string
+    companyName: string
+    companyNumber: string
+    address: string
     phone: string
     email: string
     logo?: string

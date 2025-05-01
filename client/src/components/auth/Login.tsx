@@ -14,7 +14,7 @@ export default function Login() {
     if (user != null) {
       navigate("/home");
     }
-  }, [user]);
+  }, [user, navigate]);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

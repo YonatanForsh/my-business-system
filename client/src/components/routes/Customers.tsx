@@ -1,7 +1,4 @@
-import {
-  fetchAddCustomer,
-  fetchDeleteCustomer,
-} from "../../redux/fetchs/customerFetch";
+import { fetchAddCustomer, fetchDeleteCustomer } from "../../redux/fetchs/customerFetch";
 import { useStoreDispatch, useStoreSelector } from "../../redux/store";
 import { CustomerRequest, CustomerResponse } from "../../redux/types/ICustomer";
 import { generateColumns } from "../../utils/tableUtils";

@@ -25,15 +25,15 @@ export default function CreateDocument({
             <Image style={pdfStyles.logo} src={logo} />
           </View>
           <View style={pdfStyles.section}>
-            <Text style={pdfStyles.subTitle}>{user?.businessName}</Text>
-            <Text>207478793 .ע.מ</Text>
-            <Text>שלמה זלמן אוירבעך 64 בית שמש</Text>
+            <Text style={pdfStyles.subTitle}>{user?.companyName}</Text>
+            <Text>{user?.companyNumber}</Text>
+            <Text>{user?.address}</Text>
             <Text>{user?.phone}</Text>
             <Text>{user?.email}</Text>
           </View>
         </View>
         <View style={pdfStyles.line} />
-        <View style={pdfStyles.content} >
+        <View style={pdfStyles.content}>
         <Text style={pdfStyles.title}>{document.type + " מספר " + document.number}</Text>
         <View style={pdfStyles.customerDetails}>
           <View style={pdfStyles.section}>
