@@ -7,6 +7,11 @@ export const columnTranslations: Record<string, string> = {
     balance: "יתרה",
     price: "מחיר",
     note: "הערה",
+    type: "סוג מסמך",
+    number: "מספר מסמך",
+    billTo: "עבור",
+    documentStatus: "סטטוס מסמך",
+    sum: "סכום"
   };
   
 export interface ColumnForTable {
@@ -16,7 +21,7 @@ export interface ColumnForTable {
 
 export const generateColumns = <T extends object>(data: T[]): ColumnForTable[] =>
     data.length === 0 ? [] : (Object.keys(data[0])
-        .filter((key) => key !== "__v" && key !== "_id" && key !== "transactions" && key !== "user")
+        .filter((key) => key !== "__v" && key !== "_id" && key !== "transactions" && key !== "user" && key !== "productList" && key !== "date" && key !== "note" && key !== "person" && key !== "orderStatus")
         .map((key) => ({
         accessorKey: key,
         header: columnTranslations[key] || key

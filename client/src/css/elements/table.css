@@ -41,6 +41,8 @@ tr {
 
 tr:hover {
   background-color: var(--item-bgc-color);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
 }
 
 .datatable-container{
