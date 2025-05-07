@@ -14,6 +14,7 @@ const pdfStyles = StyleSheet.create({
   page: {
     size: "A4",
     width: "100%",
+    height: "100%",
     flexDirection: "column",
     backgroundColor: "#ffffff",
     fontFamily: "Assistant",
@@ -77,6 +78,7 @@ const pdfStyles = StyleSheet.create({
     borderStyle: "solid",
     borderWidth: 1,
     borderColor: "#000",
+    fontSize: 15
   },
   footer: {
     flexDirection: "row",
@@ -95,6 +97,42 @@ const pdfStyles = StyleSheet.create({
     alignItems: "flex-end",
     textAlign: "right",
   },
+  total: {
+    width: "80%",
+    marginTop: 10,
+    fontSize: 15,
+    alignItems: "flex-start",
+  },
+  totalRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    width: "40%",
+  },
+  totalLabel: {
+    fontWeight: "bold",
+  },
+  totalValue: {
+    textAlign: "left",
+  },
+  buttons: {
+    display: "flex",
+    gap: "2rem",
+    justifyContent: "center",
+    marginTop: "1rem",
+    fontFamily: "Arial, sans-serif"
+  },
+  button: {
+    backgroundColor: "var(--sidebar-button-color)",
+    color: "white",
+    padding: "10px 20px",
+    borderRadius: "8px",
+    border: "none",
+    fontSize: "16px",
+    fontWeight: "bold",
+    cursor: "pointer",
+    textDecoration: "none",
+    transition: "background-color 0.3s ease",
+  }
 });
 
 export default pdfStyles;
