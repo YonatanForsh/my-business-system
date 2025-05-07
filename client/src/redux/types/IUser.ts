@@ -1,6 +1,8 @@
 export interface UserRequest {
     name: string
-    businessName: string
+    companyName: string
+    companyNumber: string
+    address: string
     password: string
     phone: string
     email: string

@@ -1,32 +1,44 @@
+import { CustomerResponse } from "./ICustomer"
+import { ProductResponse } from "./IProduct"
+import { ProviderResponse } from "./IProvider"
+
 export interface DocumentRequest {
     user: string
     type: documentType
     number: number
     date: Date
     person: string
+    billTo: string
     documentStatus: documentStatus
     orderStatus: orderStatus
-    productList: IDocumentProduct []
+    productList: IRequestDocumentProduct []
     note?: string
 };
 
 export interface DocumentResponse {
-    [key: string]: unknown
     _id: string
-    user: string
     type: documentType
     number: number
     date: Date
-    person: string
+    person: CustomerResponse | ProviderResponse
+    billTo: string
     documentStatus: documentStatus
     orderStatus: orderStatus
     sum: number
-    productList: IDocumentProduct []
+    productList: IResponseDocumentProduct []
     note?: string
 };
 
-export interface IDocumentProduct {
-    productId: string
+export interface IRequestDocumentProduct {
+    product: string
+    discount: number
+    count: number
+    isReady: boolean | number
+};
+
+export interface IResponseDocumentProduct {
+    product: ProductResponse
+    discount: number
     count: number
     isReady: boolean | number
 };
@@ -46,7 +58,8 @@ export enum documentStatus {
 export enum documentType {
     quote = "הצעת מחיר",
     order = "הזמנה",
-    invoice = "חשבונית",
+    invoice = "חשבונית מס",
+    invoiceReceipt = "חשבונית מס/קבלה",
     receipt = "קבלה",
     return = "החזרה",
     procurement = "רכש",

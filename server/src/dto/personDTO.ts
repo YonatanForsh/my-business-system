@@ -7,6 +7,7 @@ export interface personDTO {
     name: string
     phone: string
     email?: string
+    address?: string
     note?: string
 };
 
@@ -15,6 +16,7 @@ export interface customerDTO {
     name: string
     phone: string
     email: string
+    address?: string
     balance: number
     note?: string
     transactions: ITransaction []
@@ -25,6 +27,7 @@ export interface providerDTO {
     name: string
     phone: string
     email: string
+    address?: string
     balance: number
     note?: string
     transactions: ITransaction []

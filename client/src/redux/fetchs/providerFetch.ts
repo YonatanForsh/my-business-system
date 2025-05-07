@@ -6,7 +6,6 @@ const BASE_URL = import.meta.env.VITE_BASE_URL + 'person';
 export const fetchAddProvider = createAsyncThunk<ProviderResponse, ProviderRequest>("provider/create",
     async (provider: ProviderRequest, thunkApi) => {
         try {
-            console.log(provider)
             const answer = await fetch(
                 `${BASE_URL}`,
                 {

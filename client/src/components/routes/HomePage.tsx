@@ -42,8 +42,6 @@ export default function HomePage() {
       dispatch(fetchGetUserProviders(user._id));
     }
   }, [user, tasks.length, customers.length, dispatch]);
-
-  console.log("orders", orders, "tasks", tasks, "customers", customers, "documents", documents, "user", user);
   
   return (
     <div className="homePage">
@@ -62,7 +60,7 @@ export default function HomePage() {
             {orders.map((order, index) => (
               <tr key={index}>
                 <td>{order.number}</td>
-                <td>{order.person}</td>
+                <td>{order.person.name}</td>
                 <td data-type="sum" className="positive">
                   {order.sum}
                 </td>
@@ -78,6 +76,7 @@ export default function HomePage() {
                           status: e.target.value,
                         })
                       );
+                      console.log(order);
                     }}
                   >
                     {Object.values(orderStatus).map((status) => (

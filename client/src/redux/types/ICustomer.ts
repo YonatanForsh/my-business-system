@@ -4,18 +4,17 @@ export interface CustomerRequest {
     name: string
     phone: string
     email?: string
+    address?: string
     note?: string
     transactions: ITransaction []
 };
 
 export interface CustomerResponse {
-    // [key: string]: unknown
     _id: string
-    // user: string
-    // role: string
     name: string
     phone: string
     email?: string
+    address?: string
     note?: string
     balance: number
     transactions: ITransaction []
@@ -28,10 +27,3 @@ export interface ITransaction {
     balance: number
     fromDocument: string
 };
-
-export interface CustomerForm {
-    name: string
-    phone: string
-    email?: string
-    note?: string
-}

@@ -6,6 +6,7 @@ export interface IDocument extends Document {
     number: number
     date: Date
     person: ObjectId
+    billTo: string
     documentStatus: string
     orderStatus: string
     productList: IDocumentProduct []
@@ -14,6 +15,7 @@ export interface IDocument extends Document {
 
 export interface IDocumentProduct {
     product: ObjectId | string
+    discount?: number
     count: number
     isReady: boolean | number
 };
@@ -40,6 +42,10 @@ const documentSchema = new Schema<IDocument>({
         type: Schema.Types.ObjectId,
         ref: 'person',
     },
+    billTo: {
+        type: String,
+        required: true
+    },
     documentStatus: {
         type: String,
         required: true
@@ -50,9 +56,12 @@ const documentSchema = new Schema<IDocument>({
     },
     productList: {
         type: [{
-            productId: {
-                type: Schema.Types.ObjectId || String,
+            product: {
+                type: Schema.Types.ObjectId,
                 ref: 'product',
+            },
+            discount:{
+                type: Number,
             },
             count: {
                 type: Number,
