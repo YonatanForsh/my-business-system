@@ -1,0 +1,12 @@
+.head-documents{
+    width: 95%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.left-head-documents{
+    width: 27%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}

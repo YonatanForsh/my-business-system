@@ -42,7 +42,7 @@ export default function CreateDocument({ document }: createDocumentProps) {
               <Text>{document.person.email}</Text>
             </View>
           </View>
-          <Table style={pdfStyles.table}>
+    <Table style={pdfStyles.table}>
       <TH>
         <TD>סה"כ</TD>
         <TD>הנחה</TD>

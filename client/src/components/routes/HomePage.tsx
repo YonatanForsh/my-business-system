@@ -76,7 +76,6 @@ export default function HomePage() {
                           status: e.target.value,
                         })
                       );
-                      console.log(order);
                     }}
                   >
                     {Object.values(orderStatus).map((status) => (

@@ -41,7 +41,7 @@ button {
 
 .addBtn {
   height: 35px;
-  width: 80px;
+  min-width: 80px;
   border: none;
   font-family: var(--primary-font);
   color: white;
@@ -81,4 +81,115 @@ button {
 .list-button:hover{
   color: white;
   background-color: var(--form-button-color);
+}
+
+.document-types-nav {
+  width: 64%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+}
+
+.nav-button{
+  height: 40px;
+  width: 100px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.nav-button:hover{
+  color: white;
+  background-color: var(--form-button-color);
+}
+
+.nav-button.active{
+  color: white;
+  background-color: var(--form-button-color);
+}
+
+.filter-bar {
+  width: 97%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.status-switcher {
+  width: 30%;
+  height: 40px;
+  display: flex;
+  flex-direction: row-reverse;
+  position: relative;
+  border-radius: 30px;
+  background-color: #e0e0e0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.status-switcher input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+
+.status-switcher label {
+  flex: 1;
+  text-align: center;
+  line-height: 40px;
+  cursor: pointer;
+  z-index: 2;
+  transition: color 0.3s ease;
+  color: #555;
+  font-size: 16px;
+  font-family: var(--primary-font);
+  
+}
+
+.status-switcher label:hover {
+  color: var(--form-button-color);
+}
+
+.status-switcher .slider {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(100% / 3);
+  height: 100%;
+  background-color: var(--form-button-color);
+  opacity: 0;
+  width: 0;
+  height: 0;
+  border-radius: 30px;
+  transition: transform 0.3s ease;
+  z-index: 1;
+}
+
+.status-option {
+  background-color: transparent;
+  border: none;
+}
+
+.status-switcher input#all:checked ~ .slider {
+  transform: translateX(0%);
+}
+
+.status-switcher input#issued:checked ~ .slider {
+  transform: translateX(-100%);
+}
+
+.status-switcher input#temp:checked ~ .slider {
+  transform: translateX(-200%);
+}
+
+.status-switcher input#all:checked ~ label[for="all"],
+.status-switcher input#issued:checked ~ label[for="issued"],
+.status-switcher input#temp:checked ~ label[for="temp"] {
+  color: var(--form-button-color);
 }
