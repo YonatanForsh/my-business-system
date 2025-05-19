@@ -1,4 +1,4 @@
-import { StylesConfig } from "react-select";
+import { StylesConfig, GroupBase } from "react-select";
 import { OptionType } from "./CreateDocument";
 
 export const customComponents = {
@@ -41,7 +41,6 @@ export const customStyles: StylesConfig<OptionType, false> = {
         fontWeight: state.isSelected ? 'bold' : 'normal',
         cursor: 'pointer',
         fontSize: '15px',
-        // maxWidth: '70%',
     }),
 };
 
@@ -112,5 +111,36 @@ export const itemStyles: StylesConfig<OptionType, false> = {
         fontWeight: state.isSelected ? 'bold' : 'normal',
         cursor: 'pointer',
         fontSize: '13px',
+    }),
+};
+
+interface ProciderStyleOptionType {
+    label: string;
+    value: string;
+}
+
+export const prociderStyle: StylesConfig<ProciderStyleOptionType, false, GroupBase<ProciderStyleOptionType>> = {
+    control: (provided) => ({
+        ...provided,
+        border: "none",
+        boxShadow: "none",
+        backgroundColor: "#f8f8f8",
+        borderRadius: "8px",
+        minHeight: "40px",
+        fontSize: "1rem",
+        padding: "2px 4px",
+        width: "107%",
+    }),    
+    placeholder: (provided) => ({
+        ...provided,
+        color: "#888",
+    }),
+    singleValue: (provided) => ({
+        ...provided,
+        color: "#333",
+    }),
+    menu: (provided) => ({
+        ...provided,
+        zIndex: 9999,
     }),
 };

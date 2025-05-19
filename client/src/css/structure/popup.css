@@ -1,64 +1,69 @@
-.background-popup {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.add-popup {
+.popup {
   background: white;
-  padding: 20px;
-  border-radius: 10px;
-  width: 30%;
-  max-width: 400px;
-  min-width: 250px;
-  height: 500px;
-  position: relative;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  max-width: 500px;
+  margin: auto;
 }
 
-.add-form {
-  padding: 20px;
-  align-items: center;
+.popup h3 {
+  text-align: center;
+  margin-bottom: 1rem;
 }
 
-.add-form div {
-  display: flex;
-  flex-direction: column;
+.popup-fields {
+  margin-bottom: 1.2rem;
 }
 
-.add-form input, .add-form select {
-  width: 100%;
-  margin-bottom: 20px;
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  box-sizing: border-box; 
-}
-
-.add-form input:focus{
-  border: 2px solid black;
-}
-
-.add-form label {
-  padding: 5px;
-  font-family: var(--primary-font);
-  text-align: right;
-  text-decoration: underline;
+.popup-fields label {
+  display: block;
   font-weight: bold;
-  margin-bottom: 5px;
+  margin-bottom: 0.3rem;
 }
 
+.popup input,
+.popup .react-select-container {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
 
-.close-btn {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: none;
-  font-size: 18px;
+.popup input:focus {
+  border-color: black;
+}
+
+.popup input.error,
+.popup .react-select-container.error .react-select__control {
+  border-color: red;
+}
+
+.error-msg {
+  color: red;
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+}
+
+.popup-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.popup-actions button {
+  flex: 1;
+  padding: 0.7rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
   cursor: pointer;
+  background-color: #007bff;
+  color: white;
+}
+
+.popup-actions button:last-child {
+  background-color: #dc3545;
 }
