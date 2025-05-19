@@ -47,49 +47,54 @@ export default function HomePage() {
     <div className="homePage">
       <div className="ordersDiv">
         <h2>הזמנות פתוחות</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>מספר מסמך</th>
-              <th>שם לקוח</th>
-              <th>סכום</th>
-              <th>סטטוס</th>
-            </tr>
-          </thead>
-          <tbody>
-            {orders.map((order, index) => (
-              <tr key={index}>
-                <td>{order.number}</td>
-                <td>{order.person.name}</td>
-                <td data-type="sum" className="positive">
-                  {order.sum}
-                </td>
-                <td>
-                  <select
-                    name="orderStatus"
-                    defaultValue={order.orderStatus}
-                    onChange={async (e) => {
-                      const { _id } = order;
-                      await dispatch(
-                        fetchChangeDocumentStatus({
-                          documentId: _id,
-                          status: e.target.value,
-                        })
-                      );
-                    }}
-                  >
-                    {Object.values(orderStatus).map((status) => (
-                      <option key={status} value={status}>
-                        {status}
-                      </option>
-                    ))}
-                  </select>
-                </td>
+      {orders.length === 0 ? (
+        <h1>אין הזמנות פתוחות</h1>
+      ) : (
+          <table>
+            <thead>
+              <tr>
+                <th>מספר מסמך</th>
+                <th>שם לקוח</th>
+                <th>סכום</th>
+                <th>סטטוס</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {orders.map((order, index) => (
+                <tr key={index}>
+                  <td>{order.number}</td>
+                  <td>{order.person.name}</td>
+                  <td data-type="sum" className="positive">{order.sum}</td>
+                  <td>
+                    <select
+                      name="orderStatus"
+                      value={order.orderStatus}
+                      onChange={async (e) => {
+                        const { _id } = order;
+                        await dispatch(
+                          fetchChangeDocumentStatus({
+                            documentId: _id,
+                            status: e.target.value,
+                          })
+                        );
+                      }}
+                    >
+                      {Object.values(orderStatus).map((status) => (
+                        <option key={status} value={status}>
+                          {status}
+                        </option>
+                      ))}
+                    </select>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+      )}
+        </div>
+      {tasks.length === 0 ? (
+        <h1>אין משימות פתוחות</h1>
+      ) : (
       <div className="tasksDiv">
         <h2>משימות</h2>
         <ul>
@@ -122,6 +127,7 @@ export default function HomePage() {
         </ul>
         <button className="addBtn" onClick={addTask}>+</button>
       </div>
+      )}  
     </div>
   );
 }
