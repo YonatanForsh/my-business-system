@@ -15,6 +15,9 @@
   /* צבעי חציצה */
   --buffering-border-color: #b5b3b3;
 
+  /* צבעי מסגרות */
+  --input-border-color: black;
+
   /* צבעי כפתורים */
   --form-button-color: #17a2b8;
   --sidebar-button-color: #17a2b8;

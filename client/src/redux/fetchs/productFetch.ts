@@ -44,15 +44,17 @@ export const fetchGetUserProducts = createAsyncThunk<ProductResponse[], string>(
     } 
 );
 
-export const fetchUpdateProduct = createAsyncThunk<ProductResponse, { productId: string, product: ProductRequest }>("product/update",
-    async (productDetails: {productId: string, product: ProductRequest}, thunkApi) => {
+export const fetchUpdateProduct = createAsyncThunk<ProductResponse, { product: ProductResponse }>("product/update",
+    async ({ product }, thunkApi) => {
+        console.log(product);
         try {
+            const { _id, ...productData } = product; 
             const answer = await fetch(
-                `${BASE_URL}/${productDetails.productId}`,
+                `${BASE_URL}/${_id}`,
                 {
                     method: "PUT",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(productDetails.product)
+                    body: JSON.stringify(productData)
                 }
             )
             if (answer.status != 200) {

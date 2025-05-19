@@ -39,7 +39,8 @@ const addDocument = async (document: documentDTO) => {
     document.number = lastDocument ? lastDocument.number + 1 : 10001;
     document.date = new Date(Date.now());
     const newDocument = new DocumentModel(document);
-    return await newDocument.save();
+    await newDocument.save();
+    return await enrichDocument(newDocument.toObject());
   } catch (error) {
     throw new Error(`אירעה שגיאה בעת יצירת המסמך: ${error.message}`);
   }

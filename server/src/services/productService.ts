@@ -1,3 +1,4 @@
+import { ObjectId } from "mongoose";
 import { ProductDTO } from "../dto/productDTO";
 import PersonModel from "../models/PersonModel";
 import ProductModel from "../models/ProductModel";
@@ -29,18 +30,27 @@ const addProduct = async (product: ProductDTO) => {
   }
 };
 
+import mongoose from "mongoose";
+
 const updateProductDetails = async (productId: string, product: ProductDTO) => {
+  if (!mongoose.Types.ObjectId.isValid(productId)) {
+    throw new Error(`המזהה שסופק אינו תקין: ${productId}`);
+  }
+
   try {
     const updatedProduct = await ProductModel.findByIdAndUpdate(
       productId,
       product,
       { new: true }
     );
+    console.log("updatedProduct", updatedProduct);
     return updatedProduct;
-  } catch (error) {
+  } catch (error: any) {
+    console.error("שגיאה:", error);
     throw new Error(`אירעה שגיאה בעת עדכון המוצר: ${error.message}`);
   }
 };
+
 
 const resetStock = async (userId: string) => {
   try {

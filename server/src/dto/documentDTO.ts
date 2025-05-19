@@ -3,14 +3,13 @@ import { IDocumentProduct } from "../models/DocumentModel";
 import { documentType } from "../types/Enams/documentType";
 import { documentStatus } from "../types/Enams/documentStatus";
 import { orderStatus } from "../types/Enams/orderStatus";
-import { customerDTO, providerDTO } from "./personDTO";
 
 export interface documentDTO {
     user: ObjectId
     type: documentType
     number: number
     date: Date
-    person: customerDTO | providerDTO
+    person: ObjectId
     billTo: string
     documentStatus: documentStatus
     orderStatus: orderStatus

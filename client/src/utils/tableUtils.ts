@@ -3,7 +3,7 @@ export const columnTranslations: Record<string, string> = {
     phone: "טלפון",
     email: "מייל",
     provider: "שם הספק",
-    count: "כמות במלאי",
+    countInStock: "כמות במלאי",
     balance: "יתרה",
     price: "מחיר",
     note: "הערה",

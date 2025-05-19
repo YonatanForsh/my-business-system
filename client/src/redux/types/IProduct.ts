@@ -1,7 +1,7 @@
 export interface ProductRequest {
     user: string
     name: string
-    countInStock: number //---
+    countInStock: number
     price: number
     provider?: string
     note?: string
@@ -9,8 +9,9 @@ export interface ProductRequest {
 
 export interface ProductResponse {
     _id: string
+    user: string
     name: string
-    countInStock: number //----
+    countInStock: number
     price: number
     provider?: string
     note?: string
