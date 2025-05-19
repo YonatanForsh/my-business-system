@@ -5,26 +5,15 @@ import userService from "./userService";
 
 const getUserPeopleByRole = async (userId: string, role: string) => {
   try {
-    const user = await userService.userInDB(userId);
-    const userPeople = await PersonModel.find({ user: userId, role: role }).lean();
-
-    const returnPeople = userPeople.map((person) => {
-      const customerDTO: customerDTO = {
-        _id: person._id.toString(),
-        name: person.name,
-        phone: person.phone,
-        email: person.email,
-        note: person.note,
-        balance: person.transactions?.length ? person.transactions.at(-1)?.balance ?? 0 : 0,
-        transactions: person.transactions?.map(transaction => transaction as ITransaction)
-      } 
-      return customerDTO
-    });
+    await userService.userInDB(userId);
+    const userPeople = await PersonModel.find({ user: userId, role }).lean();
+    const returnPeople = userPeople.map(formatPerson);
     return returnPeople;
   } catch (error) {
     throw new Error(`אירעה שגיאה בעת טעינת האובייקטים: ${error.message}`);
   }
 };
+
 
 const getUserCustomers = async (userId: string) => {
   try {
@@ -50,8 +39,10 @@ const getUserCustomers = async (userId: string) => {
 
 const addPerson = async (person: personDTO) => {
   try {
-    const newperson = new PersonModel(person);
-    return await newperson.save();
+    const newPerson = new PersonModel(person);
+    const savedPerson = await newPerson.save();
+    const savedPersonLean = await PersonModel.findById(savedPerson._id).lean();
+    return formatPerson(savedPersonLean);
   } catch (error) {
     throw new Error(`אירעה שגיאה בעת הוספת האובייקט: ${error.message}`);
   }
@@ -99,6 +90,22 @@ const deletePerson = async (personId: string) => {
   } catch (error) {
     throw new Error(`אירעה שגיאה בעת מחיקת האובייקט: ${error.message}`);
   }
+};
+
+const formatPerson = (person: any): customerDTO => {
+  return {
+    _id: person._id.toString(),
+    name: person.name,
+    phone: person.phone,
+    email: person.email,
+    note: person.note,
+    balance: person.transactions?.length
+      ? person.transactions.at(-1)?.balance ?? 0
+      : 0,
+    transactions: person.transactions?.map(
+      (transaction) => transaction as ITransaction
+    ),
+  };
 };
 
 export default {

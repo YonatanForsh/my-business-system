@@ -1,4 +1,4 @@
-import { ObjectId } from "mongoose";
+import mongoose from "mongoose";
 import { ProductDTO } from "../dto/productDTO";
 import PersonModel from "../models/PersonModel";
 import ProductModel from "../models/ProductModel";
@@ -8,29 +8,24 @@ const getUserProducts = async (userId: string) => {
   try {
     await userService.userInDB(userId);
     const userProducts = await ProductModel.find({ user: userId }).lean();
-    const returnProducts = await Promise.all(
-      userProducts.map(async (product) => ({
-        ...product,
-        provider:
-          (await PersonModel.findById(product.provider).lean())?.name || null,
-      }))
-    );
+    const returnProducts = await Promise.all(userProducts.map(formatProduct));
     return returnProducts;
   } catch (error) {
     throw new Error(`אירעה שגיאה בעת טעינת המוצרים: ${error.message}`);
   }
 };
 
+
 const addProduct = async (product: ProductDTO) => {
   try {
     const newProduct = new ProductModel(product);
-    return await newProduct.save();
+    const savedProduct = await newProduct.save();
+    const savedProductLean = await ProductModel.findById(savedProduct._id).lean();
+    return await formatProduct(savedProductLean);
   } catch (error) {
     throw new Error(`אירעה שגיאה בעת הוספת המוצר: ${error.message}`);
   }
 };
-
-import mongoose from "mongoose";
 
 const updateProductDetails = async (productId: string, product: ProductDTO) => {
   if (!mongoose.Types.ObjectId.isValid(productId)) {
@@ -43,7 +38,6 @@ const updateProductDetails = async (productId: string, product: ProductDTO) => {
       product,
       { new: true }
     );
-    console.log("updatedProduct", updatedProduct);
     return updatedProduct;
   } catch (error: any) {
     console.error("שגיאה:", error);
@@ -68,6 +62,14 @@ const deleteProduct = async (productId: string) => {
   } catch (error) {
     throw new Error(`אירעה שגיאה בעת מחיקת המוצר: ${error.message}`);
   }
+};
+
+const formatProduct = async (product: any) => {
+  const provider = await PersonModel.findById(product.provider).lean();
+  return {
+    ...product,
+    provider: provider?.name || null,
+  };
 };
 
 export default {
