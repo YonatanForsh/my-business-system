@@ -12,5 +12,6 @@
 @import "./structure/SideBar.css";
 @import "./structure/HomePage.css";
 @import "./structure/document.css";
+@import "./structure/updateItem.css";
 
 @import "./documents/createDocument.css";

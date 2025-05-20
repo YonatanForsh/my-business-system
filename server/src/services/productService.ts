@@ -31,14 +31,14 @@ const updateProductDetails = async (productId: string, product: ProductDTO) => {
   if (!mongoose.Types.ObjectId.isValid(productId)) {
     throw new Error(`המזהה שסופק אינו תקין: ${productId}`);
   }
-
   try {
     const updatedProduct = await ProductModel.findByIdAndUpdate(
       productId,
       product,
       { new: true }
-    );
-    return updatedProduct;
+    ).lean();
+
+    return await formatProduct(updatedProduct);
   } catch (error: any) {
     console.error("שגיאה:", error);
     throw new Error(`אירעה שגיאה בעת עדכון המוצר: ${error.message}`);

@@ -23,6 +23,33 @@ button {
   text-decoration: underline;
 }
 
+.save-button{
+  flex: 1;
+  padding: 0.7rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #007bff;
+  color: white;
+}
+
+.save-button:hover {
+  background-color: #2563eb;
+}
+
+.cancle-button {
+  flex: 1;
+  padding: 0.7rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  background-color: #dc3545;
+}
+
+
 .formBtn {
   width: 100%;
   padding: 12px;
