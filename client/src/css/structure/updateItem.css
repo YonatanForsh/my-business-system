@@ -1,0 +1,63 @@
+.update-item-container {
+    max-width: 1100px;
+    margin: 3rem auto;
+    padding: 2rem 2.5rem;
+    background-color: #f1f5f9;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  .update-item-container h2 {
+    text-align: right;
+    margin-bottom: 2rem;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #1e293b;
+  }
+  
+  .update-wrapper{
+    width: 80%;
+  }
+
+  .update-item-form {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .update-item-field {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .update-item-field label {
+    margin-bottom: 0.5rem;
+    color: #475569;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  
+  .update-item-field input,
+  .update-item-field select {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    background-color: white;
+    transition: border-color 0.3s ease;
+  }
+  
+  .update-item-field input:focus,
+  .update-item-field select:focus {
+    border-color: #3b82f6;
+    outline: none;
+  }
+  
+  .update-item-button-container {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 2rem;
+  }
+
+  

@@ -33,12 +33,12 @@ const productSlice = createSlice({
       .addCase(fetchUpdateProduct.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;
         state.error = null;
-        const index =
-          state.products?.findIndex(
-            (product) => product._id === action.payload._id
-          ) || -1;
-        if (index !== -1 && state.products) {
-          state.products[index] = action.payload;
+        const updatedProduct = action.payload;
+        console.log("action.payload", action.payload)
+        if (state.products) {
+          state.products = state.products.map(product =>
+            product._id === updatedProduct._id ? updatedProduct : product
+          );
         }
       })
       .addCase(fetchDeleteProduct.fulfilled, (state, action) => {

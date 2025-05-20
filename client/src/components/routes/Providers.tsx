@@ -4,11 +4,13 @@ import { ProviderRequest, ProviderResponse } from "../../redux/types/IProvider";
 import {
   fetchAddProvider,
   fetchDeleteProvider,
+  fetchUpdateProvider,
 } from "../../redux/fetchs/providerFetch";
 import { generateColumns } from "../../utils/tableUtils";
 
 export default function Providers() {
   const dispatch = useStoreDispatch();
+  const user = useStoreSelector((state) => state.user.user);
   const providers = useStoreSelector((state) => state.provider.providers);
 
   return (
@@ -18,6 +20,13 @@ export default function Providers() {
         data={providers}
         columns={generateColumns(providers)}
         onSave={(provider) => dispatch(fetchAddProvider(provider))}
+        onUpdate={(provider) => {
+          if (!user) return;
+          dispatch(
+            fetchUpdateProvider({provider})
+          )
+         }
+        }
         onDelete={(id) => dispatch(fetchDeleteProvider(id))}
       ></DataTable>
     </>

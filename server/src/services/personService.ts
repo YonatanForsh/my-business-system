@@ -52,8 +52,9 @@ const updatePersonDetails = async (personId: string, person: personDTO) => {
   try {
     const personFromDB = await PersonModel.findByIdAndUpdate(personId, person, {
       new: true,
-    });
-    return personFromDB;
+    }).lean();
+    console.log("person", personFromDB);
+    return formatPerson(personFromDB);
   } catch (error) {
     throw new Error(`אירעה שגיאה בעת עדכון פרטי האובייקט: ${error.message}`);
   }

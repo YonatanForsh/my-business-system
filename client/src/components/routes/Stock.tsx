@@ -4,6 +4,7 @@ import DataTable from "../table/GenericTable";
 import {
   fetchAddProduct,
   fetchDeleteProduct,
+  fetchUpdateProduct,
 } from "../../redux/fetchs/productFetch";
 import { generateColumns } from "../../utils/tableUtils";
 
@@ -18,6 +19,7 @@ export default function Stock() {
         data={products}
         columns={generateColumns(products)}
         onSave={(product) => dispatch(fetchAddProduct(product))}
+        onUpdate={(product) => dispatch(fetchUpdateProduct({ product }))}
         onDelete={(id) => dispatch(fetchDeleteProduct(id))}
       ></DataTable>
     </>

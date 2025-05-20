@@ -46,7 +46,6 @@ export const fetchGetUserProducts = createAsyncThunk<ProductResponse[], string>(
 
 export const fetchUpdateProduct = createAsyncThunk<ProductResponse, { product: ProductResponse }>("product/update",
     async ({ product }, thunkApi) => {
-        console.log(product);
         try {
             const { _id, ...productData } = product; 
             const answer = await fetch(

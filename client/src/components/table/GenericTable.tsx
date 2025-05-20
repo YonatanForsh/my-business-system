@@ -6,12 +6,12 @@ import { SearchBar } from "./SearchBar";
 import { AddItemPopup } from "../items/AddItemPopup";
 import AddItemButton from "../items/AddItemButton";
 import UpdateItem from "../items/UpdateItem";
-import { useStoreDispatch } from "../../redux/store";
 
 interface DataTableProps<T, C> {
   data: T[];
   columns: ColumnForTable[];
   onSave: (newItem: C) => void;
+  onUpdate: (item: T) => void;
   onDelete: (id: string) => void;
 }
 
@@ -19,9 +19,9 @@ export const DataTable = <T, C>({
   data,
   columns,
   onSave,
+  onUpdate,
   onDelete,
 }: DataTableProps<T, C>) => {
-  const dispatch = useStoreDispatch();
   const [filter, setFilter] = useState("");
   const [showPopup, setShowPopup] = useState(false);
   const [selectedItem, setSelectedItem] = useState<T | null>(null);
@@ -47,14 +47,14 @@ export const DataTable = <T, C>({
       <div className="update-wrapper">
         <UpdateItem
           item={selectedItem}
-          onSave={(item) => {
-            onSave(item as C);
+          onUpdate={(item) => {
+            onUpdate(item as T);
             setSelectedItem(null);
           }}
         />
         <button
           onClick={() => setSelectedItem(null)}
-          style={{ marginTop: "1rem" }}
+          className="deleteBtn"
         >
           ביטול
         </button>
@@ -62,6 +62,8 @@ export const DataTable = <T, C>({
     );
   }
 
+  
+  
   return (
     <div className="datatable-container">
       <div className="datatable-header">

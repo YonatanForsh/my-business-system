@@ -15,8 +15,8 @@ export interface CustomerResponse {
     phone: string
     email?: string
     address?: string
-    note?: string
     balance: number
+    note?: string
     transactions: ITransaction []
 };
 

@@ -43,14 +43,15 @@ export const fetchGetUserCustomers = createAsyncThunk<CustomerResponse[], string
   }
 );
 
-export const fetchUpdateCustomer = createAsyncThunk<CustomerResponse, { personId: string; person: CustomerRequest }>(
+export const fetchUpdateCustomer = createAsyncThunk<CustomerResponse,  {customer: CustomerResponse}>(
   "customer/update",
-  async (personDetails: { personId: string; person: CustomerRequest }, thunkApi) => {
+  async ({customer}, thunkApi) => {
+    const { _id, balance, transactions, ...customerData } = customer; 
     try {
-      const answer = await fetch(`${BASE_URL}/${personDetails.personId}`, {
+      const answer = await fetch(`${BASE_URL}/${_id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(personDetails.person),
+        body: JSON.stringify({...customerData, role: "customer"})
       });
       if (answer.status != 200) {
         thunkApi.rejectWithValue("עדכון לקוח נכשל");

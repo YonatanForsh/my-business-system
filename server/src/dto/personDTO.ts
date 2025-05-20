@@ -2,7 +2,7 @@ import { ObjectId } from "mongoose"
 import { ITransaction } from "../models/PersonModel"
 
 export interface personDTO {
-    user: ObjectId
+    // user: ObjectId
     role: string
     name: string
     phone: string

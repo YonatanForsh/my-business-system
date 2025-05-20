@@ -123,8 +123,8 @@ export const AddItemPopup = <T,>({
         );
       })}
       <div className="popup-actions">
-        <button onClick={handleSave}>✔️ שמירה</button>
-        <button onClick={onClose}>❌ ביטול</button>
+        <button className="save-button" onClick={handleSave}>✔️ שמירה</button>
+        <button className="cancle-button" onClick={onClose}>❌ ביטול</button>
       </div>
     </div>
   );

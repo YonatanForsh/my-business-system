@@ -44,15 +44,16 @@ export const fetchGetUserProviders = createAsyncThunk<ProviderResponse[], string
     }
 );
 
-export const fetchUpdateProvider = createAsyncThunk<ProviderResponse, { providerId: string, provider: ProviderRequest }>("provider/update",
-    async (providerDetails: {providerId: string, provider: ProviderRequest}, thunkApi) => {
+export const fetchUpdateProvider = createAsyncThunk<ProviderResponse, { provider: ProviderResponse }>("provider/update",
+    async ({provider}, thunkApi) => {
+        const { _id, balance, transactions, ...providerData } = provider; 
         try {
             const answer = await fetch(
-                `${BASE_URL}/${providerDetails.providerId}`,
+                `${BASE_URL}/${_id}`,
                 {
                     method: "PUT",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(providerDetails.provider)
+                    body: JSON.stringify({...providerData, role: "provider"})
                 }
             )
             if (answer.status != 200) {
