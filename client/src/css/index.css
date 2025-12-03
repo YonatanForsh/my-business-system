@@ -1,0 +1,17 @@
+@import "./design/fonts.css";
+@import "./design/theme.css";
+
+@import "./elements/button.css";
+@import "./elements/tags.css";
+
+@import "./structure/form.css";
+@import "./structure/App.css";
+@import "./structure/SideBar.css";
+@import "./structure/HomePage.css";
+
+h1{
+    font-family: var(--primary-font);
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
