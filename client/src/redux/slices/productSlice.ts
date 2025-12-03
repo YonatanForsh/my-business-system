@@ -1,7 +1,13 @@
 import { createSlice, ActionReducerMapBuilder } from "@reduxjs/toolkit";
-import { DataStatus, productState } from "../types/statesTypes";
-import { ProductResponse } from "../types/IProduct";
-import { fetchAddProduct, fetchDeleteProduct, fetchGetUserProducts, fetchResetStock, fetchUpdateProduct } from "../fetchs/productFetch";
+import { DataStatus, productState } from "../../types/statesTypes";
+import { ProductResponse } from "../../types/IProduct";
+import {
+  fetchAddProduct,
+  fetchDeleteProduct,
+  fetchGetUserProducts,
+  fetchResetStock,
+  fetchUpdateProduct,
+} from "../fetchs/productFetch";
 
 const initialProductState: productState = {
   error: null,
@@ -34,9 +40,8 @@ const productSlice = createSlice({
         state.status = DataStatus.SUCCESS;
         state.error = null;
         const updatedProduct = action.payload;
-        console.log("action.payload", action.payload)
         if (state.products) {
-          state.products = state.products.map(product =>
+          state.products = state.products.map((product) =>
             product._id === updatedProduct._id ? updatedProduct : product
           );
         }
@@ -51,12 +56,11 @@ const productSlice = createSlice({
       .addCase(fetchResetStock.fulfilled, (state) => {
         state.status = DataStatus.SUCCESS;
         state.error = null;
-        state.products = (state.products ?? []).map(product => ({
-            ...product,
-            count: 0
-          })
-      )
-    });
+        state.products = (state.products ?? []).map((product) => ({
+          ...product,
+          count: 0,
+        }));
+      });
   },
 });
 

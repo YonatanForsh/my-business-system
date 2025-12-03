@@ -1,26 +1,30 @@
 import { useState, useMemo } from "react";
 import { useReactTable, getCoreRowModel } from "@tanstack/react-table";
-import { ProductResponse } from "../../redux/types/IProduct";
-import { ColumnForTable } from "../../utils/tableUtils";
+import { FieldDefinition } from "../../utils/itemsUtils";
 import { SearchBar } from "./SearchBar";
 import { AddItemPopup } from "../items/AddItemPopup";
 import AddItemButton from "../items/AddItemButton";
 import UpdateItem from "../items/UpdateItem";
+import { generateColumnsForTable2 } from "../../utils/tableUtils";
 
-interface DataTableProps<T, C> {
+export interface WithId {
+  _id: string;
+}
+
+interface DataTableProps<T extends WithId, C> {
   data: T[];
-  columns: ColumnForTable[];
+  fields: FieldDefinition<T>[];
   onSave: (newItem: C) => void;
   onUpdate: (item: T) => void;
   onDelete: (id: string) => void;
 }
 
-export const DataTable = <T, C>({
+export const DataTable = <T extends WithId, C>({
   data,
-  columns,
+  fields,
   onSave,
   onUpdate,
-  onDelete,
+  onDelete
 }: DataTableProps<T, C>) => {
   const [filter, setFilter] = useState("");
   const [showPopup, setShowPopup] = useState(false);
@@ -34,6 +38,8 @@ export const DataTable = <T, C>({
     );
   }, [data, filter]);
 
+  const columns = useMemo(() => generateColumnsForTable2(fields), [fields]);
+
   const tableInstance = useReactTable({
     columns,
     data: filteredData,
@@ -46,24 +52,21 @@ export const DataTable = <T, C>({
     return (
       <div className="update-wrapper">
         <UpdateItem
+          fields={fields}
           item={selectedItem}
           onUpdate={(item) => {
             onUpdate(item as T);
             setSelectedItem(null);
           }}
+          onDelete={onDelete}
         />
-        <button
-          onClick={() => setSelectedItem(null)}
-          className="deleteBtn"
-        >
+        <button onClick={() => setSelectedItem(null)} className="deleteBtn">
           ביטול
         </button>
       </div>
     );
   }
 
-  
-  
   return (
     <div className="datatable-container">
       <div className="datatable-header">
@@ -79,7 +82,7 @@ export const DataTable = <T, C>({
                   {header.column.columnDef.header?.toString()}
                 </th>
               ))}
-              <th>מחיקה</th>
+              {/* <th>מחיקה</th> */}
             </tr>
           ))}
         </thead>
@@ -89,18 +92,17 @@ export const DataTable = <T, C>({
               {row.getVisibleCells().map((cell) => (
                 <td key={cell.id}>{cell.renderValue()?.toString()}</td>
               ))}
-              <td>
+              {/* <td>
                 <button
                   className="garbage-icon-button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    onDelete((row.original as ProductResponse)._id);
-                  }
-                  }
+                    onDelete(row.original._id);
+                  }}
                 >
                   🗑️
                 </button>
-              </td>
+              </td> */}
             </tr>
           ))}
         </tbody>
@@ -108,7 +110,7 @@ export const DataTable = <T, C>({
       <div className={`popup-slide ${showPopup ? "show" : ""}`}>
         <div className="popup-content" onClick={(e) => e.stopPropagation()}>
           <AddItemPopup
-            columns={columns}
+            fields={fields}
             onSave={onSave}
             onClose={() => setShowPopup(false)}
           />

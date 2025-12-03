@@ -1,12 +1,12 @@
 import { useStoreDispatch, useStoreSelector } from "../../redux/store";
-import { ProductRequest, ProductResponse } from "../../redux/types/IProduct";
+import { ProductRequest, ProductResponse } from "../../types/IProduct";
 import DataTable from "../table/GenericTable";
 import {
   fetchAddProduct,
   fetchDeleteProduct,
   fetchUpdateProduct,
 } from "../../redux/fetchs/productFetch";
-import { generateColumns } from "../../utils/tableUtils";
+import { productFields } from "../../utils/itemsUtils";
 
 export default function Stock() {
   const dispatch = useStoreDispatch();
@@ -17,7 +17,7 @@ export default function Stock() {
       <h2>מלאי</h2>
       <DataTable<ProductResponse, ProductRequest>
         data={products}
-        columns={generateColumns(products)}
+        fields={productFields}
         onSave={(product) => dispatch(fetchAddProduct(product))}
         onUpdate={(product) => dispatch(fetchUpdateProduct({ product }))}
         onDelete={(id) => dispatch(fetchDeleteProduct(id))}

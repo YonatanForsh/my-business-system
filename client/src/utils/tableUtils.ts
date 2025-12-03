@@ -1,3 +1,5 @@
+import { FieldDefinition } from "./itemsUtils";
+
 export const columnTranslations: Record<string, string> = {
     name: "שם",
     phone: "טלפון",
@@ -20,7 +22,7 @@ export interface ColumnForTable {
     header: string;
 }
 
-export const generateColumns = <T extends object>(data: T[]): ColumnForTable[] =>
+export const generateColumnsForTable = <T extends object>(data: T[]): ColumnForTable[] =>
     data.length === 0 ? [] : (Object.keys(data[0])
         .filter((key) => key !== "__v" && key !== "_id" && key !== "transactions" && key !== "user" && key !== "productList" && key !== "note" && key !== "person" && key !== "orderStatus")
         .map((key) => ({
@@ -28,3 +30,16 @@ export const generateColumns = <T extends object>(data: T[]): ColumnForTable[] =
         header: columnTranslations[key] || key
     }))
 );
+
+export const generateColumnsForTable2 = <T>(
+    fields: FieldDefinition<T>[],
+    excludeKeys: string[] = ["_id", "__v", "transactions", "user", "productList", "note", "person", "orderStatus"]
+  ) => {
+    return fields
+      .filter(field => !excludeKeys.includes(field.key as string))
+      .map(field => ({
+        accessorKey: field.key as string,
+        header: field.label,
+      }));
+  };
+  

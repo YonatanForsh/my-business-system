@@ -6,6 +6,8 @@
     border-radius: 20px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
   }
   
   .update-item-container h2 {
@@ -21,8 +23,8 @@
   }
 
   .update-item-form {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    /* display: grid; */
+    /* grid-template-columns: repeat(4, 1fr); */
     gap: 1.5rem;
   }
 

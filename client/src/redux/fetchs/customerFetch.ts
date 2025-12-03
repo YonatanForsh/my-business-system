@@ -1,71 +1,69 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { CustomerRequest, CustomerResponse } from "../types/ICustomer";
+import { CustomerRequest, CustomerResponse } from "../../types/ICustomer";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL + "person";
 
-export const fetchAddCustomer = createAsyncThunk<CustomerResponse, CustomerRequest>(
-  "customer/create",
-  async (customer: CustomerRequest, thunkApi) => {
-    try {
-      const answer = await fetch(`${BASE_URL}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...customer, role: "customer" }),
-      });
-      if (answer.status != 201) {
-        thunkApi.rejectWithValue("הוספת לקוח נכשלה");
-      }
-      return await answer.json();
-    } catch (error) {
-      thunkApi.rejectWithValue(`הוספת לקוח נכשלה : ${error}`);
+export const fetchAddCustomer = createAsyncThunk<
+  CustomerResponse,
+  CustomerRequest
+>("customer/create", async (customer: CustomerRequest, thunkApi) => {
+  try {
+    const answer = await fetch(`${BASE_URL}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...customer, role: "customer" }),
+    });
+    if (answer.status != 201) {
+      thunkApi.rejectWithValue("הוספת לקוח נכשלה");
     }
+    return await answer.json();
+  } catch (error) {
+    thunkApi.rejectWithValue(`הוספת לקוח נכשלה : ${error}`);
   }
-);
+});
 
-export const fetchGetUserCustomers = createAsyncThunk<CustomerResponse[], string>(
-  "customer/get",
-  async (userId: string , thunkApi) => {
-    try {
-      const answer = await fetch(
-        `${BASE_URL}/${userId}/customer`,
-        {
-          method: "GET",
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-      if (answer.status != 200) {
-        thunkApi.rejectWithValue("טעינת לקוחות נכשלה");
-      }
-      return await answer.json();
-    } catch (error) {
-      thunkApi.rejectWithValue(`טעינת לקוחות נכשלה : ${error}`);
+export const fetchGetUserCustomers = createAsyncThunk<
+  CustomerResponse[],
+  string
+>("customer/get", async (userId: string, thunkApi) => {
+  try {
+    const answer = await fetch(`${BASE_URL}/${userId}/customer`, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    });
+    if (answer.status != 200) {
+      thunkApi.rejectWithValue("טעינת לקוחות נכשלה");
     }
+    return await answer.json();
+  } catch (error) {
+    thunkApi.rejectWithValue(`טעינת לקוחות נכשלה : ${error}`);
   }
-);
+});
 
-export const fetchUpdateCustomer = createAsyncThunk<CustomerResponse,  {customer: CustomerResponse}>(
-  "customer/update",
-  async ({customer}, thunkApi) => {
-    const { _id, balance, transactions, ...customerData } = customer; 
-    try {
-      const answer = await fetch(`${BASE_URL}/${_id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({...customerData, role: "customer"})
-      });
-      if (answer.status != 200) {
-        thunkApi.rejectWithValue("עדכון לקוח נכשל");
-      }
-      return await answer.json();
-    } catch (error) {
-      thunkApi.rejectWithValue(`עדכון לקוח נכשל : ${error}`);
+export const fetchUpdateCustomer = createAsyncThunk<
+  CustomerResponse,
+  { customer: CustomerResponse }
+>("customer/update", async ({ customer }, thunkApi) => {
+  const { _id, balance, transactions, ...customerData } = customer;
+  try {
+    const answer = await fetch(`${BASE_URL}/${_id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...customerData, role: "customer" }),
+    });
+    if (answer.status != 200) {
+      return thunkApi.rejectWithValue("עדכון לקוח נכשל");
     }
+    return await answer.json();
+  } catch (error) {
+    thunkApi.rejectWithValue(`עדכון לקוח נכשל : ${error}`);
   }
-);
+});
 
 export const fetchDeleteCustomer = createAsyncThunk<CustomerResponse, string>(
   "customer/delete",
   async (personId: string, thunkApi) => {
+    console.log("personId: ", personId)
     try {
       const answer = await fetch(`${BASE_URL}/${personId}`, {
         method: "DELETE",

@@ -53,7 +53,6 @@ const updatePersonDetails = async (personId: string, person: personDTO) => {
     const personFromDB = await PersonModel.findByIdAndUpdate(personId, person, {
       new: true,
     }).lean();
-    console.log("person", personFromDB);
     return formatPerson(personFromDB);
   } catch (error) {
     throw new Error(`אירעה שגיאה בעת עדכון פרטי האובייקט: ${error.message}`);
@@ -99,6 +98,7 @@ const formatPerson = (person: any): customerDTO => {
     name: person.name,
     phone: person.phone,
     email: person.email,
+    address: person.address,
     note: person.note,
     balance: person.transactions?.length
       ? person.transactions.at(-1)?.balance ?? 0

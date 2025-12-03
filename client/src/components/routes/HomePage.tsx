@@ -13,8 +13,8 @@ import {
   fetchUpdateTask,
 } from "../../redux/fetchs/taskFetch";
 import { useStoreDispatch, useStoreSelector } from "../../redux/store";
-import { orderStatus } from "../../redux/types/IDocument";
-import { TaskRequest } from "../../redux/types/ITask";
+import { orderStatus } from "../../types/IDocument";
+import { TaskRequest } from "../../types/ITask";
 
 export default function HomePage() {
   const dispatch = useStoreDispatch();
@@ -27,11 +27,15 @@ export default function HomePage() {
   );
 
   const addTask = async () => {
-    if (user?._id){
-      const newTask: TaskRequest = {user: user._id, description: " ", isCompleted: false}
+    if (user?._id) {
+      const newTask: TaskRequest = {
+        user: user._id,
+        description: " ",
+        isCompleted: false,
+      };
       dispatch(fetchAddTask(newTask));
     }
-  }
+  };
 
   useEffect(() => {
     if (user?._id && tasks.length === 0) {
@@ -42,14 +46,14 @@ export default function HomePage() {
       dispatch(fetchGetUserProviders(user._id));
     }
   }, [user, tasks.length, customers.length, dispatch]);
-  
+
   return (
     <div className="homePage">
       <div className="ordersDiv">
         <h2>הזמנות פתוחות</h2>
-      {orders.length === 0 ? (
-        <h1>אין הזמנות פתוחות</h1>
-      ) : (
+        {orders.length === 0 ? (
+          <h1>אין הזמנות פתוחות</h1>
+        ) : (
           <table>
             <thead>
               <tr>
@@ -63,8 +67,10 @@ export default function HomePage() {
               {orders.map((order, index) => (
                 <tr key={index}>
                   <td>{order.number}</td>
-                  <td>{order.person.name}</td>
-                  <td data-type="sum" className="positive">{order.sum}</td>
+                  <td>{order.person?.name ?? "null"}</td>
+                  <td data-type="sum" className="positive">
+                    {order.sum}
+                  </td>
                   <td>
                     <select
                       name="orderStatus"
@@ -90,44 +96,56 @@ export default function HomePage() {
               ))}
             </tbody>
           </table>
-      )}
-        </div>
+        )}
+      </div>
       {tasks.length === 0 ? (
         <h1>אין משימות פתוחות</h1>
       ) : (
-      <div className="tasksDiv">
-        <h2>משימות</h2>
-        <ul>
-          {tasks.map((task) => (
-            <li key={task._id}>
-              <input
-                type="checkbox"
-                checked={task.isCompleted}
-                onChange={(e) => {
-                  const target = e.target as HTMLInputElement;
-                  const { _id, ...taskWithoutId } = task;
-                  dispatch(
-                    fetchUpdateTask({
-                      taskId: _id,
-                      task: { ...taskWithoutId, isCompleted: target.checked },
-                    })
-                  );
-                }}
-              />
-              <input
-          type="text"
-          defaultValue={task.description}
-          onBlur={(e) => {
-            dispatch(fetchUpdateTask({ taskId: task._id, task: { ...task, description: e.target.value } }));
-          }}
-        />
-              <p className="garbage-icon-button" onClick={() => dispatch(fetchDeleteTask(task._id))}>🗑️</p>
-            </li>
-          ))}
-        </ul>
-        <button className="addBtn" onClick={addTask}>+</button>
-      </div>
-      )}  
+        <div className="tasksDiv">
+          <h2>משימות</h2>
+          <ul>
+            {tasks.map((task) => (
+              <li key={task._id}>
+                <input
+                  type="checkbox"
+                  checked={task.isCompleted}
+                  onChange={(e) => {
+                    const target = e.target as HTMLInputElement;
+                    const { _id, ...taskWithoutId } = task;
+                    dispatch(
+                      fetchUpdateTask({
+                        taskId: _id,
+                        task: { ...taskWithoutId, isCompleted: target.checked },
+                      })
+                    );
+                  }}
+                />
+                <input
+                  type="text"
+                  defaultValue={task.description}
+                  onBlur={(e) => {
+                    dispatch(
+                      fetchUpdateTask({
+                        taskId: task._id,
+                        task: { ...task, description: e.target.value },
+                      })
+                    );
+                  }}
+                />
+                <p
+                  className="garbage-icon-button"
+                  onClick={() => dispatch(fetchDeleteTask(task._id))}
+                >
+                  🗑️
+                </p>
+              </li>
+            ))}
+          </ul>
+          <button className="addBtn" onClick={addTask}>
+            +
+          </button>
+        </div>
+      )}
     </div>
   );
 }

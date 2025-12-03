@@ -1,5 +1,5 @@
 import { createSlice, ActionReducerMapBuilder } from "@reduxjs/toolkit";
-import { DataStatus, documentState } from "../types/statesTypes";
+import { DataStatus, documentState } from "../../types/statesTypes";
 import {
   fetchAddDocument,
   fetchChangeDocumentStatus,
@@ -7,7 +7,7 @@ import {
   fetchGetUserDocuments,
   fetchUpdateDocument,
 } from "../fetchs/documentFetch";
-import { DocumentResponse } from "../types/IDocument";
+import { DocumentResponse } from "../../types/IDocument";
 
 const initialDocumentState: documentState = {
   error: null,

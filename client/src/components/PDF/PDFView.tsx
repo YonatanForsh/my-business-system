@@ -1,13 +1,21 @@
-import { Document, Page, Text, View, PDFDownloadLink, BlobProvider, PDFViewer } from "@react-pdf/renderer";
+import {
+  Document,
+  Page,
+  Text,
+  View,
+  PDFDownloadLink,
+  BlobProvider,
+  PDFViewer,
+} from "@react-pdf/renderer";
 import pdfStyles from "./pdfStyles";
 import { useStoreSelector } from "../../redux/store";
 import { Table, TD, TH, TR } from "@ag-media/react-pdf-table";
-import { DocumentResponse } from "../../redux/types/IDocument";
+import { DocumentResponse } from "../../types/IDocument";
 import { Image } from "@react-pdf/renderer";
 import logo from "../../assets/logo.png";
 
 interface PDFViewProps {
-  document: DocumentResponse
+  document: DocumentResponse;
 }
 
 export default function PDFView({ document }: PDFViewProps) {
@@ -30,51 +38,62 @@ export default function PDFView({ document }: PDFViewProps) {
         </View>
         <View style={pdfStyles.line} />
         <View style={pdfStyles.content}>
-          <Text style={pdfStyles.title}>{document.type + " מספר " + document.number}</Text>
+          <Text style={pdfStyles.title}>
+            {document.type + " מספר " + document.number}
+          </Text>
           <View style={pdfStyles.customerDetails}>
             <View style={pdfStyles.section}>
-              <Text>{new Date(document.date).toLocaleDateString("he-IL")} :תאריך</Text>
+              <Text>
+                {new Date(document.date).toLocaleDateString("he-IL")} :תאריך
+              </Text>
             </View>
             <View style={pdfStyles.section}>
-              <Text>{document.billTo} :לכבוד</Text>
+              <Text>לכבוד:  {document.billTo}</Text>
               <Text>{document.person.name}</Text>
               <Text>{document.person.address}</Text>
               <Text>{document.person.phone}</Text>
               <Text>{document.person.email}</Text>
             </View>
           </View>
-    <Table style={pdfStyles.table}>
-      <TH>
-        <TD>סה"כ</TD>
-        <TD>הנחה</TD>
-        <TD>כמות</TD>
-        <TD>מחיר ליחידה</TD>
-        <TD>תאור מוצר</TD>
-      </TH>
-      {document.productList.map((product, index) => {
-      const VAT = 1.18; 
-      const priceIncludingVAT = product.product.price;
-      const priceExcludingVAT = priceIncludingVAT / VAT;
-      const priceWithDiscount = priceExcludingVAT - product.discount;
-      const priceWithVAT = priceWithDiscount * VAT;
-      const discountPercent = ((product.discount / priceExcludingVAT) * 100).toFixed(2);
+          <Table style={pdfStyles.table}>
+            <TH>
+              <TD>סה"כ</TD>
+              <TD>הנחה</TD>
+              <TD>כמות</TD>
+              <TD>מחיר ליחידה</TD>
+              <TD>תאור מוצר</TD>
+            </TH>
+            {document.productList.map((product, index) => {
+              const VAT = 1.18;
+              const priceIncludingVAT = product.product.price;
+              const priceExcludingVAT = priceIncludingVAT / VAT;
+              const priceWithDiscount = priceExcludingVAT - product.discount;
+              const priceWithVAT = priceWithDiscount * VAT;
+              const discountPercent = (
+                (product.discount / priceExcludingVAT) *
+                100
+              ).toFixed(2);
 
-      return (
-        <TR key={index}>
-          <TD>{(product.count * priceWithVAT).toFixed(2)}</TD>
-          <TD>{discountPercent} %</TD>
-          <TD>{product.count}</TD>
-          <TD>{priceWithVAT.toFixed(2)}</TD>
-          <TD>{product.product.name}</TD>
-        </TR>
-      );
-    })}
-    </Table>
+              return (
+                <TR key={index}>
+                  <TD>{(product.count * priceWithVAT).toFixed(2)}</TD>
+                  <TD>{discountPercent} %</TD>
+                  <TD>{product.count}</TD>
+                  <TD>{priceWithVAT.toFixed(2)}</TD>
+                  <TD>{product.product.name}</TD>
+                </TR>
+              );
+            })}
+          </Table>
           <View style={pdfStyles.total}>
             <View style={pdfStyles.totalRow}>
               <Text style={pdfStyles.totalValue}>
                 {document.productList
-                  .reduce((acc, p) => acc + p.count * (p.product.price / 1.18 - p.discount), 0)
+                  .reduce(
+                    (acc, p) =>
+                      acc + p.count * (p.product.price / 1.18 - p.discount),
+                    0
+                  )
                   .toFixed(2)}
               </Text>
               <Text style={pdfStyles.totalLabel}>: סה"כ לפני מע"מ</Text>
@@ -82,7 +101,11 @@ export default function PDFView({ document }: PDFViewProps) {
             <View style={pdfStyles.totalRow}>
               <Text style={pdfStyles.totalValue}>
                 {(
-                  document.productList.reduce((acc, p) => acc + p.count * (p.product.price / 1.18 - p.discount), 0) * 0.18
+                  document.productList.reduce(
+                    (acc, p) =>
+                      acc + p.count * (p.product.price / 1.18 - p.discount),
+                    0
+                  ) * 0.18
                 ).toFixed(2)}
               </Text>
               <Text style={pdfStyles.totalLabel}>: (18%) מע"מ</Text>
@@ -90,7 +113,11 @@ export default function PDFView({ document }: PDFViewProps) {
             <View style={pdfStyles.totalRow}>
               <Text style={pdfStyles.totalValue}>
                 {(
-                  document.productList.reduce((acc, p) => acc + p.count * (p.product.price / 1.18 - p.discount), 0) * 1.18
+                  document.productList.reduce(
+                    (acc, p) =>
+                      acc + p.count * (p.product.price / 1.18 - p.discount),
+                    0
+                  ) * 1.18
                 ).toFixed(2)}
               </Text>
               <Text style={pdfStyles.totalLabel}>: סה"כ לאחר מע"מ</Text>
@@ -113,7 +140,7 @@ export default function PDFView({ document }: PDFViewProps) {
   if (!document) {
     return <Text>טוען נתונים...</Text>;
   }
-  
+
   return (
     <>
       <PDFViewer style={pdfStyles.page}>
@@ -121,7 +148,11 @@ export default function PDFView({ document }: PDFViewProps) {
       </PDFViewer>
       <div style={pdfStyles.buttons}>
         {document?.type && document?.number && (
-          <PDFDownloadLink style={pdfStyles.button} document={<DocumentToPDF />} fileName={`${document.type}-${document.number}.pdf`} >
+          <PDFDownloadLink
+            style={pdfStyles.button}
+            document={<DocumentToPDF />}
+            fileName={`${document.type}-${document.number}.pdf`}
+          >
             הורד מסמך ⬇️
           </PDFDownloadLink>
         )}
@@ -130,7 +161,8 @@ export default function PDFView({ document }: PDFViewProps) {
             loading ? (
               <p>מכין להדפסה...</p>
             ) : (
-              <button style={pdfStyles.button}
+              <button
+                style={pdfStyles.button}
                 onClick={() => {
                   if (url) {
                     const printWindow = window.open(url, "_blank");
