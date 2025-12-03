@@ -3,15 +3,15 @@
 
 @import "./elements/button.css";
 @import "./elements/tags.css";
+@import "./elements/form.css";
+@import "./elements/table.css";
 
 @import "./structure/form.css";
 @import "./structure/App.css";
+@import "./structure/popup.css";
 @import "./structure/SideBar.css";
 @import "./structure/HomePage.css";
+@import "./structure/document.css";
+@import "./structure/updateItem.css";
 
-h1{
-    font-family: var(--primary-font);
-    text-align: center;
-    margin: 0;
-    padding: 0;
-}
+@import "./documents/createDocument.css";

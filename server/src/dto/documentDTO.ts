@@ -10,6 +10,7 @@ export interface documentDTO {
     number: number
     date: Date
     person: ObjectId
+    billTo: string
     documentStatus: documentStatus
     orderStatus: orderStatus
     productList: IDocumentProduct []

@@ -6,6 +6,7 @@ export interface IPerson extends Document{
     name: string
     phone: string
     email: string
+    address: string
     note: string
     transactions: ITransaction []
 };
@@ -31,7 +32,6 @@ const personSchema = new Schema<IPerson>({
     name: {
         type: String,
         required: true,
-        unique: true
     },
     phone: {
         type: String,
@@ -47,6 +47,9 @@ const personSchema = new Schema<IPerson>({
             },
             message: "Invalid email format"
         }
+    },
+    address: {
+        type: String
     },
     note: {
         type: String,

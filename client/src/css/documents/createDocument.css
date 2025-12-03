@@ -1,0 +1,151 @@
+.create-document {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.head-create-document {
+    width: 80%;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.customer-select{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 70%;
+}
+
+input[type="text"].billTo-input {
+    border: 1px solid var(--input-border-color);
+}
+
+input[type="text"].billTo-input:hover {
+    border: 2px solid var(--input-border-color);
+}
+  
+
+.head-create-document {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    width: 90%;
+    height: 50px;
+    max-height: 50px;
+    border: 2px solid black;
+    border-radius: 15px;
+    padding: 20px;
+    font-size: 24px;
+}
+
+.list-create-document {
+    margin-bottom: 20px;
+    width: 90%;
+}
+
+.item-row {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr 1fr 1fr 0.5fr;
+    align-items: center;
+    justify-items: center;
+    gap: 40px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.item-header {
+    display: grid;
+    place-items: center;
+    height: 30px;
+    font-weight: bold;
+    font-size: 18px;
+    text-decoration: underline;
+    background-color: #f0f0f0;
+    border: none;
+}
+
+.item-header p {
+  margin: 0;
+  padding: 0;
+}
+
+.item-header p:hover {
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+
+.item-description{
+    width: 50%;
+    text-align: center;
+    align-items: center;
+}
+
+.item-price, .item-quantity, .item-discount, .item-total {
+    width: 58%;
+}
+
+.item-quantity input,
+.item-discount input {
+    width: 60px;
+    padding: 5px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.item-delete {
+    text-align: center;
+}
+
+.footer-create-document {
+    width: 88%;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 50px;
+    font-size: 18px;
+}
+
+.footer-create-document .font-bold {
+    font-weight: bold;
+}
+
+.document-sum {
+    text-align: end;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+.document-sum > * {
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+}
+  
+.input-error {
+    border: 2px solid red !important;
+}
+
+.input-with-error {
+    flex: 1;
+    width: 33.33%;
+}
+  
+.error-message {
+    color: red;
+    font-size: 12px;
+    margin-top: 5px;
+    margin-left: 5px;
+}
+
+.date-input {    
+    display: flex;
+    justify-content: flex-end;
+    padding-left: 10px;
+}

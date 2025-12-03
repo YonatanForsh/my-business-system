@@ -1,0 +1,58 @@
+table {
+  width: 100%;
+  margin-top: 15px;
+  font-family: var(--primary-font);
+  font-size: 16px;
+  text-align: center;
+  border-spacing: 3px;
+  border-collapse: separate; 
+}
+
+th {
+  background-color: var(--sidebar-button-color);
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+}
+
+td {
+  max-height: 20px;
+  white-space: nowrap;
+  padding: 10px;
+  border-bottom: 1px solid var(--buffering-border-color);
+}
+
+td[data-type="sum"] {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+td[data-type="sum"].positive {
+  color: var(--create-color);
+}
+
+td[data-type="sum"].negative {
+  color: var(--delete-color);
+}
+
+tr {
+  max-height: 30px;
+}
+
+tr:hover {
+  background-color: var(--item-bgc-color);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.datatable-container{
+  width: 100%;
+  height: 100%;
+}
+
+.datatable-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 15px 0 15px;
+}

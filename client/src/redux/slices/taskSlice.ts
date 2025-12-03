@@ -1,12 +1,12 @@
 import { createSlice, ActionReducerMapBuilder } from "@reduxjs/toolkit";
-import { DataStatus, taskState } from "../types/statesTypes";
+import { DataStatus, taskState } from "../../types/statesTypes";
 import {
   fetchAddTask,
   fetchDeleteTask,
   fetchGetUserTasks,
   fetchUpdateTask,
 } from "../fetchs/taskFetch";
-import { TaskResponse } from "../types/ITask";
+import { TaskResponse } from "../../types/ITask";
 
 const initialTaskState: taskState = {
   error: null,
@@ -38,11 +38,11 @@ const taskSlice = createSlice({
       .addCase(fetchUpdateTask.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;
         state.error = null;
-        const index =
-          state.tasks?.findIndex(
-            (task) => task._id === action.payload._id
-          ) || -1;
-        if (index !== -1 && state.tasks) {
+        if (!state.tasks) return;
+        const index = state.tasks.findIndex(
+          (task) => task._id === action.payload._id
+        );
+        if (index !== -1) {
           state.tasks[index] = action.payload;
         }
       })
