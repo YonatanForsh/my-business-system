@@ -1,7 +1,12 @@
 import { createSlice, ActionReducerMapBuilder } from "@reduxjs/toolkit";
-import { providerState, DataStatus } from "../types/statesTypes";
-import { ProviderResponse } from "../types/IProvider";
-import { fetchAddProvider, fetchDeleteProvider, fetchGetUserProviders, fetchUpdateProvider } from "../fetchs/providerFetch";
+import { providerState, DataStatus } from "../../types/statesTypes";
+import { ProviderResponse } from "../../types/IProvider";
+import {
+  fetchAddProvider,
+  fetchDeleteProvider,
+  fetchGetUserProviders,
+  fetchUpdateProvider,
+} from "../fetchs/providerFetch";
 
 const initialProviderState: providerState = {
   error: null,
@@ -33,13 +38,9 @@ const providerSlice = createSlice({
       .addCase(fetchUpdateProvider.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;
         state.error = null;
-        const index =
-          state.providers?.findIndex(
-            (provider) => provider._id === action.payload._id
-          ) || -1;
-        if (index !== -1 && state.providers) {
-          state.providers[index] = action.payload;
-        }
+        state.providers = state.providers?.map((provider) =>
+          provider._id === action.payload._id ? action.payload : provider
+        ) || [];
       })
       .addCase(fetchDeleteProvider.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;

@@ -1,22 +1,48 @@
-import PersonModel from "../models/PersonModel";
+import PersonModel, { ITransaction } from "../models/PersonModel";
 import { TransactionDTO } from "../dto/transactionDTO";
-import { personDTO } from "../dto/personDTO";
+import { customerDTO, personDTO } from "../dto/personDTO";
 import userService from "./userService";
 
 const getUserPeopleByRole = async (userId: string, role: string) => {
   try {
-    const user = await userService.userInDB(userId);
-    const userpersons = await PersonModel.find({ user: userId, role: role });
-    return userpersons;
+    await userService.userInDB(userId);
+    const userPeople = await PersonModel.find({ user: userId, role }).lean();
+    const returnPeople = userPeople.map(formatPerson);
+    return returnPeople;
   } catch (error) {
     throw new Error(`אירעה שגיאה בעת טעינת האובייקטים: ${error.message}`);
   }
 };
 
+
+const getUserCustomers = async (userId: string) => {
+  try {
+    await userService.userInDB(userId);
+    const userPeople = await PersonModel.find({ user: userId, role: "customer" }).lean();
+    const returnPeople = userPeople.map((person) => {
+      const customerDTO: customerDTO = {
+        _id: person._id.toString(),
+        name: person.name,
+        phone: person.phone,
+        email: person.email,
+        note: person.note,
+        balance: person.transactions?.length ? person.transactions.at(-1)?.balance ?? 0 : 0,
+        transactions: person.transactions?.map(transaction => transaction as ITransaction)
+      } 
+      return customerDTO
+    });
+    return returnPeople;
+  } catch (error) {
+    throw new Error(`אירעה שגיאה בעת טעינת הלקוחות: ${error.message}`);
+  }
+};
+
 const addPerson = async (person: personDTO) => {
   try {
-    const newperson = new PersonModel(person);
-    return await newperson.save();
+    const newPerson = new PersonModel(person);
+    const savedPerson = await newPerson.save();
+    const savedPersonLean = await PersonModel.findById(savedPerson._id).lean();
+    return formatPerson(savedPersonLean);
   } catch (error) {
     throw new Error(`אירעה שגיאה בעת הוספת האובייקט: ${error.message}`);
   }
@@ -26,8 +52,8 @@ const updatePersonDetails = async (personId: string, person: personDTO) => {
   try {
     const personFromDB = await PersonModel.findByIdAndUpdate(personId, person, {
       new: true,
-    });
-    return personFromDB;
+    }).lean();
+    return formatPerson(personFromDB);
   } catch (error) {
     throw new Error(`אירעה שגיאה בעת עדכון פרטי האובייקט: ${error.message}`);
   }
@@ -60,15 +86,32 @@ const addTransaction = async (
 
 const deletePerson = async (personId: string) => {
   try {
-    const person = await PersonModel.findByIdAndDelete(personId);
-    return "אובייקט נמחק לצמיתות";
+    return await PersonModel.findByIdAndDelete(personId);
   } catch (error) {
     throw new Error(`אירעה שגיאה בעת מחיקת האובייקט: ${error.message}`);
   }
 };
 
+const formatPerson = (person: any): customerDTO => {
+  return {
+    _id: person._id.toString(),
+    name: person.name,
+    phone: person.phone,
+    email: person.email,
+    address: person.address,
+    note: person.note,
+    balance: person.transactions?.length
+      ? person.transactions.at(-1)?.balance ?? 0
+      : 0,
+    transactions: person.transactions?.map(
+      (transaction) => transaction as ITransaction
+    ),
+  };
+};
+
 export default {
   getUserPeopleByRole,
+  getUserCustomers,
   addPerson,
   updatePersonDetails,
   addTransaction,

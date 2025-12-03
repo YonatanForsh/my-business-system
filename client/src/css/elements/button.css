@@ -1,19 +1,54 @@
-.sideBarBtn {
-  display: inline-block;
-  height: 35px;
-  margin: 3px;
-  border-radius: 4px;
-  color: var(--button-text-color);
-  background-color: var(--information-button-color);
-  font-family: var(--button-font);
+button {
+  border: none;
+  cursor: pointer;
 }
+
+.garbage-icon-button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  filter: var(--garbage-icon-color)
+}
+
+.garbage-icon-button:hover {
+  transform: scale(1.4);
+}
+
 
 .sideBarBtn:hover {
   margin: 5px;
-  box-shadow: 0 0 10px var(--information-button-color);
+  box-shadow: 0 0 10px var(--sidebar-button-color);
   opacity: 0.8;
   text-decoration: underline;
 }
+
+.save-button{
+  flex: 1;
+  padding: 0.7rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #007bff;
+  color: white;
+}
+
+.save-button:hover {
+  background-color: #2563eb;
+}
+
+.cancle-button {
+  flex: 1;
+  padding: 0.7rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  background-color: #dc3545;
+}
+
 
 .formBtn {
   width: 100%;
@@ -29,4 +64,159 @@
 .formBtn:hover {
   box-shadow: 0 0 15px var(--form-button-color);
   opacity: 0.9;
+}
+
+.addBtn {
+  height: 35px;
+  min-width: 80px;
+  border: none;
+  font-family: var(--primary-font);
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 8px;
+  background-color: var(--create-color);
+}
+
+.addBtn:hover {
+  cursor: pointer;
+  background-color: var(--hover-create-color);
+}
+
+.deleteBtn {
+  background-color: var(--delete-color);
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.deleteBtn:hover {
+  background-color: var(--hover-delete-color);
+}
+
+.list-button{
+  height: 35px;
+  width: 100px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.list-button:hover{
+  color: white;
+  background-color: var(--form-button-color);
+}
+
+.document-types-nav {
+  width: 64%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+}
+
+.nav-button{
+  height: 40px;
+  width: 100px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.nav-button:hover{
+  color: white;
+  background-color: var(--form-button-color);
+}
+
+.nav-button.active{
+  color: white;
+  background-color: var(--form-button-color);
+}
+
+.filter-bar {
+  width: 97%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.status-switcher {
+  width: 30%;
+  height: 40px;
+  display: flex;
+  flex-direction: row-reverse;
+  position: relative;
+  border-radius: 30px;
+  background-color: #e0e0e0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.status-switcher input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+
+.status-switcher label {
+  flex: 1;
+  text-align: center;
+  line-height: 40px;
+  cursor: pointer;
+  z-index: 2;
+  transition: color 0.3s ease;
+  color: #555;
+  font-size: 16px;
+  font-family: var(--primary-font);
+  
+}
+
+.status-switcher label:hover {
+  color: var(--form-button-color);
+}
+
+.status-switcher .slider {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(100% / 3);
+  height: 100%;
+  background-color: var(--form-button-color);
+  opacity: 0;
+  width: 0;
+  height: 0;
+  border-radius: 30px;
+  transition: transform 0.3s ease;
+  z-index: 1;
+}
+
+.status-option {
+  background-color: transparent;
+  border: none;
+}
+
+.status-switcher input#all:checked ~ .slider {
+  transform: translateX(0%);
+}
+
+.status-switcher input#issued:checked ~ .slider {
+  transform: translateX(-100%);
+}
+
+.status-switcher input#temp:checked ~ .slider {
+  transform: translateX(-200%);
+}
+
+.status-switcher input#all:checked ~ label[for="all"],
+.status-switcher input#issued:checked ~ label[for="issued"],
+.status-switcher input#temp:checked ~ label[for="temp"] {
+  color: var(--form-button-color);
 }

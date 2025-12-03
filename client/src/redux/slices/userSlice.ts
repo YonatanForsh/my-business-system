@@ -1,11 +1,11 @@
 import { createSlice, ActionReducerMapBuilder } from "@reduxjs/toolkit";
-import { DataStatus, userState } from "../types/statesTypes";
+import { DataStatus, userState } from "../../types/statesTypes";
 import {
   fetchDeleteUser,
   fetchLogin,
   fetchUpdateUser,
 } from "../fetchs/userFetch";
-import { UserResponse } from "../types/IUser";
+import { UserResponse } from "../../types/IUser";
 
 const initialUserState: userState = {
   error: null,

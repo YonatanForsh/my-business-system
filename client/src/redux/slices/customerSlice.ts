@@ -1,12 +1,12 @@
 import { createSlice, ActionReducerMapBuilder } from "@reduxjs/toolkit";
-import { customerState, DataStatus } from "../types/statesTypes";
+import { customerState, DataStatus } from "../../types/statesTypes";
 import {
   fetchAddCustomer,
   fetchDeleteCustomer,
   fetchGetUserCustomers,
   fetchUpdateCustomer,
 } from "../fetchs/customerFetch";
-import { CustomerResponse } from "../types/ICustomer";
+import { CustomerResponse } from "../../types/ICustomer";
 
 const initialCustomerState: customerState = {
   error: null,
@@ -38,13 +38,9 @@ const customerSlice = createSlice({
       .addCase(fetchUpdateCustomer.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;
         state.error = null;
-        const index =
-          state.customers?.findIndex(
-            (customer) => customer._id === action.payload._id
-          ) || -1;
-        if (index !== -1 && state.customers) {
-          state.customers[index] = action.payload;
-        }
+        state.customers = state.customers?.map((customer) =>
+          customer._id === action.payload._id ? action.payload : customer
+        ) || [];
       })
       .addCase(fetchDeleteCustomer.fulfilled, (state, action) => {
         state.status = DataStatus.SUCCESS;
